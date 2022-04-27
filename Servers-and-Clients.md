@@ -29,7 +29,7 @@ For our current system, all servers are in the server folder. We have the follow
 * [iXon_server(Andor Servers)](Andor_camera), 
 * [Script_Scanner](script_scanner), 
 * [AWG](awg),
-* [Pulser](pulser),
+* [Pulser](Pulser-Server),
 * [PicoScope](Picoscope)
 * [Stepper_motor](motor)
 * [ThorlabCam(under construction)](ThorlabCam)
