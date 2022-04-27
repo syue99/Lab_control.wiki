@@ -48,23 +48,14 @@ Follow most of the Step2-4. Note in linux-based system, `PATH-TO/scalabrad-0.5.0
 
 
 
-# The original installation guide provided by AMOLabRAD. Can be useful
+# The original installation guide provided by AMOLabRAD (Fred deleted irrelevant info)
 
-## Install and Configure LabRAD Manager
+Note some of the info in it is quite outdated. But some of the tips might be useful when installing
 
-The latest version of the LabRAD Manager is included in this repository in the New Experiment folder. The LabRAD Manager can also be downloaded from [sourceforge](http://sourceforge.net/projects/labrad/files/LabRAD/). The Manager is a Windows executable that also runs on Mac and Linux under Wine. The first time the LabRAD Manager is launched, it will display a configuration window:
+## Install and Configure LabRAD Manager, Install Registry Editor
 
-![Manager Settings](https://raw.githubusercontent.com/wiki/LabRAD/LabRAD/manager_settings.png)
+Original Info is not useful as LabRAD Manager and Registry has been replaced by [Scalabrad](https://github.com/labrad/scalabrad) and [Scalabrad_Web](https://github.com/labrad/scalabrad-web). Don't buy a word from soureforge. Check out the links to find more. 
 
-The ``port`` number should be left as default. Check ``auto-run`` to start the Manager immediately upon launch. The ``password`` will be required to make a connection to the Manager. LabRAD is expected to run on a secure local network, so the password mostly servers to prevent unintended connections. The registry specifies the location for the directory database. All of the configuration settings may be edited at a later time by clicking the ``edit configuration`` button.
-
-![Manager Running](https://raw.githubusercontent.com/wiki/LabRAD/LabRAD/manager_running.png)
-
-The LabRAD Manager comes with a simple firewall that restricts connections from unknown ip addresses. The listed of trusted ip addresses is managed in the ``Show IP restrictions`` button.
-
-### Install Registry Editor
-
-* The latest version of a graphical utility to edit the registry is included in this repository. It is also available from LabRAD Modules [sourceforge](http://sourceforge.net/projects/labradmodules/). Similar to the Manager, it's a Windows utility than can run under Wine on other platforms.
 
 ## Install pylabrad
 
