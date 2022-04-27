@@ -11,8 +11,9 @@ These are servers for devices from companies, or in a few specific cases homebui
 These are servers that are not associated with a specific piece of hardware, but handle tasks such as loading initial values, or running experiments, etc.
 
 #### **GPIB Servers** 
+These should be in the device servers but here in order to make it more general and user-friendly to all GPIB devices, Haffman people make some abstract device manager out from it. Although I(Fred) have never used them. But it might be useful for later development. 
 Framework:
-* GPIB Bus [Server](wiki/GPIB-bus-server)
+* GPIB Bus [Server](Gpib-bus-server)
 * GPIB Device Manager
 
 The flexibility provided by LabRAD makes users can run arbitrary numbers of servers and clients programs simultaneously in the system, and most of the time servers run by themselves so when debugging a server program you only need to focus on the server file itself. However this is not always true. Some servers (e.g. Camera) will need to run sub-client programs(e.g. accessing the datavault server) within the servers for purposes such as data-pipelining. And some servers (e.g. PMT) are incorporated within some other servers (in this case pulser), and thus also need sub-client programs to access other servers. So debugging them can be hard (luckily all these servers run perfectly now), and running these servers(e.g. PMT, Camera) required running other servers (e.g. **DataVault**, Pulser) first. There will be a list of required-server-dependencies for running different clients and servers later in this page(?). 
