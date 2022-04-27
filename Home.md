@@ -24,13 +24,14 @@ This LabRAD wiki is supported by the following labs:
 * Now that you have LabRAD, install some [servers and clients](Servers-and-Clients)  that will allow storing data and plotting
 * Complete the [tutorial](wiki/#tutorial) on how to interface with LabRAD and how to write LabRAD servers and clients.
 * [Devices](wiki/Devices-with-Written-Servers) that are ready to use with LabRAD (i.e. servers have been written for these devices and are freely available)
-* [Available Modules] that have been tested working here at NYU with explanations and tutorials to use. 
 
 ## Tutorial
 
 [Writing GUI Clients](wiki/Writing-Gui-Clients)
 
 [The Node Server](wiki/Node-Server) for launching a collection of servers 
+
+[Writing Basic LabRAD Servers](wiki/Writing-LabRAD-Servers)
 
 [How to use Units](wiki/Units-in-LabRAD)
 
@@ -47,7 +48,6 @@ Learn more about the [LabRAD Registry](wiki/Labrad Registry)
 
 ##### Tutorials to be written:
 
-* [Writing Basic LabRAD Servers](wiki/Writing-LabRAD-Servers)
 
 * @setting, description for variables, upper/lower case
 
