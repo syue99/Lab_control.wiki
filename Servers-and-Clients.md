@@ -2,6 +2,19 @@
 In Labrad all submodules are divided into servers and clients. This classification is not 100% clear, but in a simple word, servers provide services (e.g. drive instruments, keep track of Data pipeline, monitoring experiment) while clients use services provided by servers (e.g. run an experiment, display data got from data pipeline). 
 
 ## Server
+Servers provide services that user used in experiments. We can categorize servers into three types: 
+
+#### [Device Servers](wiki/Devices-with-Written-Servers)
+These are servers for devices from companies, or in a few specific cases homebuilt scientific equipment. 
+
+#### [Abstract Device Servers](wiki/Abstract-Device-Servers)
+These are servers that are not associated with a specific piece of hardware, but handle tasks such as loading initial values, or running experiments, etc.
+
+#### **GPIB Servers** 
+Framework:
+* GPIB Bus [Server](wiki/GPIB-bus-server)
+* GPIB Device Manager
+
 The flexibility provided by LabRAD makes users can run arbitrary numbers of servers and clients programs simultaneously in the system, and most of the time servers run by themselves so when debugging a server program you only need to focus on the server file itself. However this is not always true. Some servers (e.g. Camera) will need to run sub-client programs(e.g. accessing the datavault server) within the servers for purposes such as data-pipelining. And some servers (e.g. PMT) are incorporated within some other servers (in this case pulser), and thus also need sub-client programs to access other servers. So debugging them can be hard (luckily all these servers run perfectly now), and running these servers(e.g. PMT, Camera) required running other servers (e.g. **DataVault**, Pulser) first. There will be a list of required-server-dependencies for running different clients and servers later in this page(?). 
 
 For our current system, all servers are in the server folder. We have the following servers available:
@@ -17,7 +30,7 @@ For our current system, all servers are in the server folder. We have the follow
 * [PMT](pmt)
 * Pulser_shutter
 
-If we want to provide new services, we need to write a new server file that inherits from LabradServer class. Tutorials on how to write a servers can be found [here](Writing-LabRAD-Servers) . 
+If we want to provide new services, we need to write a new server file that inherits from LabradServer class. Tutorials on how to write a servers can be found [here](Writing-LabRAD-Servers). 
 
 ## Client
 Contrary to the Servers, Clients uses services provided by the Servers to run tasks (e.g. Run an experiment). We can run multiple clients at the same time just like servers, but we need to get the required servers running first to run a client. Otherwise we would expect error messages like. Clients can be initiated both by a script/command line or a program. The later is used more often as many clients programs are written for the GUI of different instruments (they definitely communicate with the servers of the instruments). 
