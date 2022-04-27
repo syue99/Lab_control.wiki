@@ -1,0 +1,1 @@
+In Labrad all submodules are divided into servers and clients. 
