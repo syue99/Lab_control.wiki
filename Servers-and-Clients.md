@@ -20,6 +20,7 @@ Framework:
 
 The flexibility provided by LabRAD makes users can run arbitrary numbers of servers and clients programs simultaneously in the system, and most of the time servers run by themselves so when debugging a server program you only need to focus on the server file itself. However this is not always true. Some servers (e.g. Camera) will need to run sub-client programs(e.g. accessing the datavault server) within the servers for purposes such as data-pipelining. And some servers (e.g. PMT) are incorporated within some other servers (in this case pulser), and thus also need sub-client programs to access other servers. So debugging them can be hard (luckily all these servers run perfectly now), and running these servers(e.g. PMT, Camera) required running other servers (e.g. **DataVault**, Pulser) first. There will be a list of required-server-dependencies for running different clients and servers later in this page(?). 
 
+### Current Servers List
 For our current system, all servers are in the server folder. We have the following servers available:
 * [Data_vault_tables (modified by us)](Datavault_modified), 
 * [Paraneter_vault](Parameter_vault), 
@@ -38,6 +39,7 @@ If we want to provide new services, we need to write a new server file that inhe
 ## Client
 Contrary to the Servers, Clients uses services provided by the Servers to run tasks (e.g. Run an experiment). We can run multiple clients at the same time just like servers, but we need to get the required servers running first to run a client. Otherwise we would expect error messages like. Clients can be initiated both by a script/command line or a program. The later is used more often as many clients programs are written for the GUI of different instruments (they definitely communicate with the servers of the instruments). 
 
+### Current GUI List
 In our system client programs are located in the pyqt4_clients and pyqt5_clients. The programs in the first folder use the old Pyqt4 GUI interface and includes most GUI of the instruments:
 * PMT GUI
 * DDS GUI
