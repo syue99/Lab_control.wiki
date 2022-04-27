@@ -20,4 +20,17 @@ For our current system, all servers are in the server folder. We have the follow
 If we want to provide new services, we need to write a new server file that inherits from LabradServer class. Tutorials on how to write a servers can be found [here](Writing-LabRAD-Servers) . 
 
 ## Client
-Contrary to the Servers, Clients uses services provided by the Servers to run tasks (e.g. Run an experiment). We can run multiple clients at the same time just like servers, but we need to get the required servers running first to run a client. Otherwise we would expect error messages like 
+Contrary to the Servers, Clients uses services provided by the Servers to run tasks (e.g. Run an experiment). We can run multiple clients at the same time just like servers, but we need to get the required servers running first to run a client. Otherwise we would expect error messages like. Clients can be initiated both by a script/command line or a program. The later is used more often as many clients programs are written for the GUI of different instruments (they definitely communicate with the servers of the instruments). 
+
+In our system client programs are located in the pyqt4_clients and pyqt5_clients. The programs in the first folder use the old Pyqt4 GUI interface and includes most GUI of the instruments:
+* PMT GUI
+* DDS GUI
+* TTL GUI
+* Combined DDS&TTL GUI
+The programs in the later folder use the newer Pyqt5 GUI interface and includes two big programs:
+* [RealSimpleGrapher](Rsg): real-time data display. Also modified by us
+* [Script_Scanner_GUI](Script_scanner_gui): a GUI for running experiment scripts, not really working now but should be useful
+
+We highly recommend writing the new GUI programs using the Pyqt5 interface as they have more features and look nicer. One can find some tutorial here.
+ 
+
