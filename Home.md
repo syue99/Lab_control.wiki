@@ -15,7 +15,7 @@ This LabRAD wiki is supported by the following labs:
 * Hartmut Haeffner [Group](http://www.physics.berkeley.edu/research/haeffner/), UC Berkeley
 * Wes Campbell [Group](http://campbellgroup.physics.ucla.edu/), UCLA
 * Hidetoshi Katori Group, RIKEN, Japan
-* Jiehang Zhang [NYU Group](https://wp.nyu.edu/zhanglab/) [USTC Group]（https://sias.ustc.edu.cn/）
+* Jiehang Zhang [NYU Group](https://wp.nyu.edu/zhanglab/) [USTC Group](https://sias.ustc.edu.cn/)
 
 ## Getting Started
 
