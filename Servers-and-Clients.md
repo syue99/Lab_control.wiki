@@ -2,6 +2,8 @@
 In Labrad all submodules are divided into servers and clients. This classification is not 100% clear, but in a simple word, servers provide services (e.g. drive instruments, keep track of Data pipeline, monitoring experiment) while clients use services provided by servers (e.g. run an experiment, display data got from data pipeline). 
 
 ## Server
+
+### Server Types
 Servers provide services that user used in experiments. We can categorize servers into three types: 
 
 #### [Device Servers](Devices-with-Written-Servers)
