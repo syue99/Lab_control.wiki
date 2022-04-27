@@ -145,6 +145,7 @@ class SignalTestServer(LabradServer):
     @setting(10, message='s')
     def notify_clients(self, c, message):
         self.onNotification(message)  # send the message to all listening clients
+```
 
 See some of the methods in the LabradServer [explained](Writing_LabRAD_Servers_(2))
 [Back to Main Wiki](https://github.com/LabRAD/LabRAD/wiki)
