@@ -20,3 +20,4 @@ For our current system, all servers are in the server folder. We have the follow
 If we want to provide new services, we need to write a new server file that inherits from LabradServer class. Tutorials on how to write a servers can be found [here](Writing-LabRAD-Servers) . 
 
 ## Client
+Contrary to the Servers, Clients uses services provided by the Servers to run tasks (e.g. Run an experiment). We can run multiple clients at the same time just like servers, but we need to get the required servers running first to run a client. Otherwise we would expect error messages like 
