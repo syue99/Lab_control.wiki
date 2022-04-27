@@ -1,5 +1,5 @@
 # Write servers
-We give credit to Pylabrad [Wiki](https://raw.githubusercontent.com/wiki/labrad/pylabrad/Writing-Servers.md)
+We give credit to Pylabrad [Wiki](https://github.com/labrad/pylabrad/wiki/Writing-Servers)
 
 #### Basics of pylabrad servers
 
