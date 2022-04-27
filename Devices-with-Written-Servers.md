@@ -11,13 +11,13 @@ This is a list of devices that have servers and sometimes clients written for th
 * Tektronix TDS2014C
 * Tektronix TDS1002B
 * Thorlabs PM100A
-* [APT Motor Server](wiki/APT-Motor-Server)
-* [Andor Server Server](wiki/Andor-Camera-Server)
-* [Multiplexer and WS7 Wavemeter Server](wiki/Multiplexer-Server)
+* [APT Motor Server](APT-Motor-Server)
+* [Andor Server Server](Andor-Camera-Server)
+* [Multiplexer and WS7 Wavemeter Server](Multiplexer-Server)
 * Multiplexer and WS-U Wavemeter Server
 * AVT G-032 B Camera Server
 * Rigol DG1022A Server
 * [PICOSCOPE](PicoScope)
 * [Agilent AWG M3201A/M3202A](Awg) 
 ### Homemade Hardware
-* Pulser [Server](wiki/Pulser-Server)
+* Pulser [Server](Pulser-Server)
