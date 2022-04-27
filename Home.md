@@ -22,7 +22,9 @@ This LabRAD wiki is supported by the following labs:
 * [What is LabRAD](wiki/What-is-labrad) 
 * Follow the [installation instructions](wiki/Installation-instructions).
 * Now that you have LabRAD, install some [servers and clients](Servers-and-Clients)  that will allow storing data and plotting
+* Learn how to run a script based [experiment](Run-an-experiment) with our current system
 * Complete the [tutorial](wiki/#tutorial) on how to interface with LabRAD and how to write LabRAD servers and clients.
+* Understand the [data pipeline](data-pipeline) of our current system to get demanded data out from the experiments.
 * [Devices](wiki/Devices-with-Written-Servers) that are ready to use with LabRAD (i.e. servers have been written for these devices and are freely available)
 
 ## Tutorial
