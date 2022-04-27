@@ -113,4 +113,4 @@ These variables are added to  ``/etc/launchd.conf`` in the form
 
     setenv NAME VALUE
 
-[Back to Main Wiki](https://github.com/LabRAD/LabRAD/wiki)
+[Back to Main Wiki](home)
