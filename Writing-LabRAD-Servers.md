@@ -1,6 +1,7 @@
-# Basics of pylabrad servers
-
+# Write servers
 We give credit to Pylabrad [Wiki](https://raw.githubusercontent.com/wiki/labrad/pylabrad/Writing-Servers.md)
+
+#### Basics of pylabrad servers
 
 You can write a server simply by subclassing the LabradServer class and using the `@setting` decorator
 
