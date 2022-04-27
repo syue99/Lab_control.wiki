@@ -1,4 +1,4 @@
-##Introduction
+## Introduction
 Pulser is the heart of our experiment. It is an [OpalKelly FPGA XEM-6010-LX45](https://opalkelly.com/products/xem6010/) and custom made [DDS](https://aip.scitation.org/doi/10.1063/1.4935476) that control the TTL and DDS signals of our experiment. 
 
 ### Programming Pulse Sequences
