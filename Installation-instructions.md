@@ -1,4 +1,4 @@
-# Installation
+# Installation 
 
 ## Windows OS
 In this section, we will talk about how to install the required environment of the vers.0.0 labrad on a Windows 10 computer.
@@ -48,7 +48,7 @@ Follow most of the Step2-4. Note in linux-based system, `PATH-TO/scalabrad-0.5.0
 
 
 
-##The original installation guide provided by AMOLabRAD. Can be useful
+# The original installation guide provided by AMOLabRAD. Can be useful
 
 ## Install and Configure LabRAD Manager
 
