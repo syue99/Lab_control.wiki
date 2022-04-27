@@ -5,7 +5,7 @@ In Labrad all submodules are divided into servers and clients. This classificati
 Servers provide services that user used in experiments. We can categorize servers into three types: 
 
 #### [Device Servers](wiki/Devices-with-Written-Servers)
-These are servers for devices from companies, or in a few specific cases homebuilt scientific equipment. 
+These are servers for devices from companies, or in a few specific cases homebuilt scientific equipment. We also referred them as control_instrument_servers
 
 #### [Abstract Device Servers](wiki/Abstract-Device-Servers)
 These are servers that are not associated with a specific piece of hardware, but handle tasks such as loading initial values, or running experiments, etc.
