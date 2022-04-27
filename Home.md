@@ -2,6 +2,8 @@
 
 This wiki is unofficial documentation of labrad with pylabrad by a couple of AMO groups.
 
+This is a detailed version describing the system used at Prof. Jiehang Zhang's lab at NYU based on the general version found at [AMOLabRAD](https://github.com/AMOLabRAD/AMOLabRAD/wiki). Plz contact [Fred](ys3135@nyu.edu) for more details
+
 Official documentation of [pylabrad](https://github.com/martinisgroup/pylabrad/wiki)
 
 ## Introduction 
@@ -13,6 +15,7 @@ This LabRAD wiki is supported by the following labs:
 * Hartmut Haeffner [Group](http://www.physics.berkeley.edu/research/haeffner/), UC Berkeley
 * Wes Campbell [Group](http://campbellgroup.physics.ucla.edu/), UCLA
 * Hidetoshi Katori Group, RIKEN, Japan
+* Jiehang Zhang [NYU Group](https://wp.nyu.edu/zhanglab/) [USTC Group]
 
 ## Getting Started
 
