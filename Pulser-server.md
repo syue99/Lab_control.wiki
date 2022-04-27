@@ -65,7 +65,7 @@ So if you run this script in the command_line like `python pulser_ok.py` it will
 
 There are many settings that can be changed depending on the DDS system. For example, different Pulser at different labs might have different reference frequency. At RIKEN we use 2 GHz, but at UCLA it might be 1 GHz. It's convenient to have one universal file that contains all the relevant setting.
 
-I would like to hi-light a few useful settings in the `hardwareConfiguration.py` file.
+I would like to hi-light a few useful settings in the `hardwareConfiguration.py` file. Added by Fred: For our system, the file is in config folder. 
 
 ```python
 self.boardfreqrange = args.get('boardfreqrange', (0.0, 2000.0))
@@ -193,10 +193,8 @@ Once you have defined the list of the DDS pulse in the variable `DDS`, then we h
 p.add_dds_pulses(DDS)
 ```
 and then we can do the normal `p.program_sequence()` as usual.
-#### DDS and TTL Pulses
 
-#### Using pulse_sequence
-* provide some examples, files
+## Others 
 
 #### Photon Counting
 
@@ -204,6 +202,7 @@ and then we can do the normal `p.program_sequence()` as usual.
 * time tags
 
 #### Plot Sequence / Human Readout
+Added by Fred: We add this feature when running an experiment. Details can be find in the run an experiment part. 
 
 #### DDS (phase coherent dds board)
 
