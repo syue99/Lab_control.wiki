@@ -149,4 +149,4 @@ class SignalTestServer(LabradServer):
 
 See some of the methods in the LabradServer [explained](Writing-LabRAD-Servers-(2))
 
-[Back to Main Wiki](https://github.com/LabRAD/LabRAD/wiki)
+[Back to Main Wiki](home)
