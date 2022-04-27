@@ -31,4 +31,4 @@ Perhaps more pythonic is:
 Note that stopServer may return a deferred, which means that one can ``yield`` inside the method. with additional ``@inlineCallbacks`` decorator. #needlink
 
 #### initContext
-Initial a context for signals. 
+Initial a context. 
