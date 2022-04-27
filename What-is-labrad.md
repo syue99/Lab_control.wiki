@@ -4,4 +4,4 @@ We will give an introduction to its [server/client](Servers-and-Clients) structu
 
 Although LabRAD (written in Scala now) is the backbone of this control it is primarily used in conjunction with a Python API called pylabrad. This allows Python to interface with the LabRAD manager which in turn manages servers and client communication either locally or over ethernet. Additionally the twisted python package is used to allow asynchronous programming in python. One can keep an eye or even report on the issues sections of the [Pylabrad](https://github.com/labrad/pylabrad/issues) if you believe you have met some infra-related bugs but honestly I have never met one so far. 
 
-[Back to Main Wiki](https://github.com/LabRAD/LabRAD/wiki)
+[Back to Main Wiki](home)
