@@ -29,13 +29,13 @@ This LabRAD wiki is supported by the following labs:
 
 [Writing GUI Clients](wiki/Writing-Gui-Clients)
 
-[The Node Server](wiki/Node-Server) for launching a collection of servers 
-
 [Writing Basic LabRAD Servers](wiki/Writing-LabRAD-Servers)
 
 [How to use Units](wiki/Units-in-LabRAD)
 
 [How to use Signals](wiki/Signals-in-LabRAD)
+
+[The Node Server](wiki/Node-Server) for launching a collection of servers (fancy feature that we haven't tried out)
 
 Learn more about the [LabRAD Manager](wiki/Labrad manager)
 
@@ -47,7 +47,6 @@ Learn more about the [LabRAD Registry](wiki/Labrad Registry)
 
 
 ##### Tutorials to be written:
-
 
 * @setting, description for variables, upper/lower case
 
