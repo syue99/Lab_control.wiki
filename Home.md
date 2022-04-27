@@ -20,7 +20,7 @@ This LabRAD wiki is supported by the following labs:
 ## Getting Started
 
 * [What is LabRAD](wiki/What-is-labrad) 
-* Follow the [installation instructions](wiki/Installation-instructions). (not fact checked yet, will be revised)
+* Follow the [installation instructions](wiki/Installation-instructions).
 * Now that you have LabRAD, install some [servers and clients](wiki/NewExperiment)  that will allow storing data and plotting
 * Complete the [tutorial](wiki/#tutorial) on how to interface with LabRAD and how to write LabRAD servers and clients.
 * [Devices](wiki/Devices-with-Written-Servers) that are ready to use with LabRAD (i.e. servers have been written for these devices and are freely available)
