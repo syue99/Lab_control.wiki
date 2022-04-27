@@ -1,4 +1,3 @@
-# Write servers
 We give credit to Pylabrad [Wiki](https://github.com/labrad/pylabrad/wiki/Writing-Servers)
 
 #### Basics of pylabrad servers
