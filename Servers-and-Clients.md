@@ -32,6 +32,6 @@ The programs in the later folder use the newer Pyqt5 GUI interface and includes 
 * [RealSimpleGrapher](Rsg): real-time data display. Also modified by us
 * [Script_Scanner_GUI](Script_scanner_gui): a GUI for running experiment scripts, not really working now but should be useful
 
-We highly recommend writing the new GUI programs using the Pyqt5 interface as they have more features and look nicer. One can find some tutorial here.
+We highly recommend writing the new GUI programs using the Pyqt5 interface even though the [tutorial](Writing-Gui-Clients) used Pyqt4 as they have more features and look nicer. But it's really up to you. 
  
 
