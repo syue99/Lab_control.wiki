@@ -147,5 +147,6 @@ class SignalTestServer(LabradServer):
         self.onNotification(message)  # send the message to all listening clients
 ```
 
-See some of the methods in the LabradServer [explained](Writing_LabRAD_Servers_(2))
+See some of the methods in the LabradServer [explained](Writing-LabRAD-Servers-(2))
+
 [Back to Main Wiki](https://github.com/LabRAD/LabRAD/wiki)
