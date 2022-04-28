@@ -50,8 +50,8 @@ First example is synchronisation to the 50/60 Hz AC power line. In an experiment
 
 Second example is synchronisation between multiple clocks. When we want to measure a frequency ration between two clocks, it is better to probe both clocks at the same time to establish common noise rejection of the clock laser. So one experiment can trigger another experiment. In this way, the timing between multiple experiments is completely under control.
 
-#### Running the server
-There are multiple ways of running LabRAD server. The easiest is to run this python script itself. At the end of this script, you will see
+#### **Running the server**
+**There are multiple ways of running LabRAD server. The easiest is to run this python script itself. At the end of this script, you will see**
 
 ```python
 if __name__ == "__main__":
@@ -101,7 +101,8 @@ The syntax is `(address, allowedfreqrange, allowedamplrange, frequency, amplitud
 
 Beside outputting fixed frequency RF signal, the main functionality of the Pulser is to generate a pulse sequence to do experiment in atomic physics. Usually, experiment in atomic physics consists of a sequence of some switching  of laser light by modulation of RF signal driving the AOMs and/or controlling mechanical shutters. The sequence is repeated many times to build-up enough statistics in the data acquired from the experiment. So in this tutorial, we will see how we can program pulse sequences to the Pulser.
 
-## Programming a pulse sequence 
+## **Programming a pulse sequence **
+Comment by Fred: This is especially important when running experiment scripts.
 
 We show here a simple example that allows us to program a pulse sequence to the system and run it. I show here a python script that does exactly that. We will then go through line-by-line later.
 
@@ -196,13 +197,9 @@ and then we can do the normal `p.program_sequence()` as usual.
 
 ## Others 
 
-#### Photon Counting
-
-* readout
-* time tags
 
 #### Plot Sequence / Human Readout
-Added by Fred: We add this feature when running an experiment. Details can be find in the run an experiment part. 
+Added by Fred: We add this feature when running an experiment. This basically translate the DDS and TTL pulses into graphs. Details can be find in the run an experiment part. 
 
 #### DDS (phase coherent dds board)
 
