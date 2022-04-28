@@ -3,7 +3,7 @@
 The DDS Control GUI lets the user control the DDS channels of the [Pulser](Pulser-Server).
 
 ### Running the GUI
-To run it, execute `python PATH-TO\pyqt4_clients\DDS_CONTROL.py`
+To run it, execute `python PATH-TO\pyqt4_clients\DDS_CONTROL.py`. Also you have to make sure that the pulser server is running. 
 
 ## Tips
 
