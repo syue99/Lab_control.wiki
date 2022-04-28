@@ -35,6 +35,8 @@ This LabRAD wiki is supported by the following labs:
 
 [How to use Units](wiki/Units-in-LabRAD)
 
+[RPC protocol and LabRAD data Type](Labrad-data-type)
+
 [How to use Signals](wiki/Signals-in-LabRAD)
 
 [The Node Server](wiki/Node-Server) for launching a collection of servers (fancy feature that we haven't tried out)
