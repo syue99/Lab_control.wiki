@@ -22,3 +22,9 @@ There is also the option of specifying parameters, units, among other features. 
 ## DataVault Class
 We will briefly talk about the DataVault class structures in order for users to understand how data pipeline flows through Datavault server. For general info regarding the Labrad Server, check [pulser server wiki](Pulser-Server) and [how to write a server](Writing-LabRAD-Servers).
 
+Datavault server class inherit from the LabradServer class just as all the other servers. So the Datavault server class is implemented with different functions to perform different data-related tasks. These tasks include change current dirc (cd function), make new dirc (mkdir function), create new datasets (new function), create new matrix datasets (newMatrix function) and etc. All these functions have some explanations when you tried to all the function using a client program. Also if new operations will be implemented in the Datavault class.
+
+## Sub-Class
+What makes Datavault different to other servers are the pretty complicated subclasses it implemented in the file. This includes `Session`, `Image`, and `Dataset` classes. All these classes contains a lot of functions that cannot be found unless you dig into the python files and are essential to understand the data-pipeline of Datavault. Here we give a brief introduction to all three classes. For details of each functions you still have to dig into the datavault_tables.py file. 
+
+### Dataset
