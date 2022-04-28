@@ -24,7 +24,7 @@ The flexibility provided by LabRAD makes users can run arbitrary numbers of serv
 
 ### Current Servers List
 For our current system, all servers are in the server folder. We have the following servers available:
-* [Data_vault_tables (modified by us)](Datavault_modified), 
+* [Data_vault_tables (modified by us)](Datavault), 
 * [Paraneter_vault](Parameter_vault), 
 * [iXon_server(Andor Servers)](Andor_camera), 
 * [Script_Scanner](script_scanner), 
