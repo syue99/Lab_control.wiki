@@ -3,7 +3,7 @@ Pulser is the heart of our experiment. It is an [OpalKelly FPGA XEM-6010-LX45](h
 
 For the contents below, we give credit to Dr. Pruttivarasin's github [wiki](https://github.com/thetorque/pulse_sequencer/wiki)
 #### **Running the server**
-**There are multiple ways of running LabRAD server. The easiest is to run this python script itself. At the end of this script, you will see**
+There are multiple ways of running LabRAD server. The easiest is to run this python script itself. At the end of this script, you will see
 
 ```python
 if __name__ == "__main__":
