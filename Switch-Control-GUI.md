@@ -3,7 +3,7 @@
 The Switch Control GUI lets the user control the TTL channels of the [Pulser](Pulser-Server). It connects with the time sequence of experiment such that when executing an experiment, the status of the TTL channel also changed in the GUI.
 
 ### Running the GUI
-To run it, execute `python PATH-TO\pyqt4_clients\SWITCH_CONTROL.py`
+To run it, execute `python PATH-TO\pyqt4_clients\SWITCH_CONTROL.py`. Also you have to make sure that the pulser server is running. 
 
 # Configuration
 
