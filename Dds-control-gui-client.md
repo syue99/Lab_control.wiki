@@ -1,6 +1,6 @@
 # Introduction
 
-The DDS Control GUI lets the user control the DDS channels of the [Pulser](https://github.com/djgorman/Haeffner-Lab-LabRAD-Tools/wiki/Pulser-Server).
+The DDS Control GUI lets the user control the DDS channels of the [Pulser](Pulser-Server).
 
 # Configuration
 
