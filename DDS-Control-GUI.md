@@ -2,6 +2,9 @@
 
 The DDS Control GUI lets the user control the DDS channels of the [Pulser](Pulser-Server).
 
+### Running the server
+To run the data-vault server, execute python PATH-TO\pyqt4_clients\DDS_CONTROL.py
+
 ## Tips
 
 Unlike the TTL GUI that you can change status during an experiment. It is **highly recommend** not to change the status of DDS during an experiment (especially if the DDS you changed is programmed in the experiment time sequence) as this might cause deadlocks error. You have to restart pulser to solve this error. 
