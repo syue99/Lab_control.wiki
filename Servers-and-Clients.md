@@ -44,7 +44,7 @@ Contrary to the Servers, Clients uses services provided by the Servers to run ta
 ### Current GUI List
 In our system client programs are located in the pyqt4_clients and pyqt5_clients. The programs in the first folder use the old Pyqt4 GUI interface and includes most GUI of the instruments:
 * PMT GUI
-* DDS GUI
+* [DDS GUI](DDS-Control-GUI)
 * TTL GUI
 * Combined DDS&TTL GUI
 
