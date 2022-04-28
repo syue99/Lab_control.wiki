@@ -1,6 +1,12 @@
 ## Introduction
-Data-Vault server is responsible for storing the experiment data and provides a convenient way to add/modify datasets in the labrad environment. 
-To run the data-vault server, execute PATH-TO\pydux-master\lib\control\servers\data_vault\data_vault.py
+Data-Vault server is responsible for storing the experiment data and provides a convenient way to add/modify datasets in the labrad environment. It handles most of our experiment data, including PMT data(usually 30*2) and processed camera data (30*120 array). Note raw camera data is saved locally without going to datavault for saving workload of the system.
+
+Our Datavault should be similar to those of other groups, but we spent some time running the array data pipeline(its real name). Also, we add some h5 compatibility on the data pipeline, BUT we eventually didn't use it and it's on a stage of NOT TESTED. 
+
+### Running the server
+To run the data-vault server, execute PATH-TO\servers\data_vault\data_vault.py
+
+### Basic operations
 Basic operations like creating dataset, adding data points, and editing existing datasets is shown in the snippet below
 ```python
 import labrad
