@@ -2,6 +2,17 @@
 Pulser is the heart of our experiment. It is an [OpalKelly FPGA XEM-6010-LX45](https://opalkelly.com/products/xem6010/) and custom made [DDS](https://aip.scitation.org/doi/10.1063/1.4935476) that control the TTL and DDS signals of our experiment. The hardware related info can be found [here](https://github.com/thetorque/pulse_sequencer/wiki)
 
 For the contents below, we give credit to Dr. Pruttivarasin's github [wiki](https://github.com/thetorque/pulse_sequencer/wiki)
+#### **Running the server**
+**There are multiple ways of running LabRAD server. The easiest is to run this python script itself. At the end of this script, you will see**
+
+```python
+if __name__ == "__main__":
+    from labrad import util
+    util.runServer( Pulser() )
+```
+
+So if you run this script in the command_line like `python PATH-TO\servers\control_instruments\pulser_ok.py` it will run this chunk of code.
+
 
 ## Pulser Server
 
@@ -50,16 +61,6 @@ First example is synchronisation to the 50/60 Hz AC power line. In an experiment
 
 Second example is synchronisation between multiple clocks. When we want to measure a frequency ration between two clocks, it is better to probe both clocks at the same time to establish common noise rejection of the clock laser. So one experiment can trigger another experiment. In this way, the timing between multiple experiments is completely under control.
 
-#### **Running the server**
-**There are multiple ways of running LabRAD server. The easiest is to run this python script itself. At the end of this script, you will see**
-
-```python
-if __name__ == "__main__":
-    from labrad import util
-    util.runServer( Pulser() )
-```
-
-So if you run this script in the command_line like `python pulser_ok.py` it will run this chunk of code.
 
 #### Hardware Configuration file
 
