@@ -1,5 +1,5 @@
 ## Introduction
-Data-Vault server is responsible for storing the experiment data and provides a convenient way to add/modify datasets in the labrad environment. It handles most of our experiment data, including PMT data(usually 30*2) and processed camera data (30*120 array). Note raw camera data is saved locally without going to datavault for saving workload of the system.
+Data-Vault server is responsible for storing the experiment data and provides a convenient way to add/modify datasets in the labrad environment. It handles most of our experiment data, including PMT data(usually 30x2) and processed camera data (30x120 array). Note raw camera data is saved locally without going to datavault for saving workload of the system.
 
 Our Datavault should be similar to those of other groups, but we spent some time running the array data pipeline(its real name). Also, we add some h5 compatibility on the data pipeline, BUT we eventually didn't use it and it's on a stage of NOT TESTED. 
 
@@ -16,4 +16,6 @@ cxn.data_vault.add([[1,3],[2,4]]) ## add data points
 cxn.data_vault.open_appendable("00001 - Half-Life") ## open file in append mode
 cxn.data_vault.variables() ## list of variables with their units in the form of [(xVariableName,'unit'),('yVariableName','unit')]
 ```
-There is also the option of specifying parameters, units, among other features. 
+There is also the option of specifying parameters, units, among other features. The data created can be viewed in the Real Simple Graphers.
+
+## DataVault Class
