@@ -1,4 +1,4 @@
-## Data-Vault
+## Introduction
 Data-Vault server is responsible for storing the experiment data and provides a convenient way to add/modify datasets in the labrad environment. 
 To run the data-vault server, execute PATH-TO\pydux-master\lib\control\servers\data_vault\data_vault.py
 Basic operations like creating dataset, adding data points, and editing existing datasets is shown in the snippet below
