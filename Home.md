@@ -1,4 +1,3 @@
-![logo-artiq@2x](https://user-images.githubusercontent.com/35937780/165873540-675e5465-5e2f-4049-b279-fddb842bee56.png) (I really wish Labrad also have a logo.)
 # Unofficial LabRAD Guide
 
 This wiki is unofficial documentation of labrad with pylabrad by a couple of AMO groups.
