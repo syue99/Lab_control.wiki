@@ -27,6 +27,7 @@ Traceback (most recent call last):
   File "C:\ProgramData\Anaconda3\envs\code3\lib\site-packages\labrad\client.py", line 250, in __getattr__
     raise AttributeError(key)
 AttributeError: pulser```
+
 There will be a list of required-server-dependencies for running different clients and servers later in this page(?). 
 
 ### Current Servers List
