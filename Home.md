@@ -6,6 +6,9 @@ This particular version is a detailed version describing the system used at Prof
 
 Official documentation of [pylabrad](https://github.com/martinisgroup/pylabrad/wiki)
 
+![logo-artiq@2x](https://user-images.githubusercontent.com/35937780/165873540-675e5465-5e2f-4049-b279-fddb842bee56.png) I wish Labrad also have a logo.
+
+
 ## Introduction 
 
 [LabRAD](http://en.wikipedia.org/wiki/LabRAD) is an open source experimental control software developed by John Martinis [group](http://web.physics.ucsb.edu/~martinisgroup/software.shtml) at UCSB.  It was designed to be modular in order to scale well to deal with the complexity of modern quantum computing experiments. The software is broadly applicable beyond quantum computing efforts and is compatible with all major operating systems. This wiki is meant to provide a tutorial on how to use LabRAD and to facilitate sharing resources across all of the LabRAD users.
