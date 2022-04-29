@@ -1,12 +1,16 @@
 # Unofficial LabRAD Guide
 
+![logo-artiq@2x](https://user-images.githubusercontent.com/35937780/165873540-675e5465-5e2f-4049-b279-fddb842bee56.png) 
+
+I wish Labrad also have a logo.
+
 This wiki is unofficial documentation of labrad with pylabrad by a couple of AMO groups.
 
 This particular version is a detailed version describing the system used at Prof. Jiehang Zhang's lab at NYU based on the general version found at [AMOLabRAD](https://github.com/AMOLabRAD/AMOLabRAD/wiki). Plz contact [Fred](ys3135@nyu.edu) for more details
 
 Official documentation of [pylabrad](https://github.com/martinisgroup/pylabrad/wiki)
 
-![logo-artiq@2x](https://user-images.githubusercontent.com/35937780/165873540-675e5465-5e2f-4049-b279-fddb842bee56.png) I wish Labrad also have a logo.
+
 
 
 ## Introduction 
