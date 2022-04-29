@@ -27,9 +27,13 @@ Datavault server class inherit from the LabradServer class just as all the other
 ## Sub-Classes 
 What makes Datavault different to other servers are the pretty complicated subclasses it implemented in the file. This includes `Session`, `Image`, and `Dataset` classes. All these classes contains a lot of functions that cannot be found unless you dig into the python files and are essential to understand the data-pipeline of Datavault. Here we give a brief introduction to all three classes. For details of each functions you still have to dig into the datavault_tables.py file. 
 ### Session Class
+Session class inherits from the Object class so it does not have anything to do with the Labrad server. One session object is created for each data directory accessed when a client requested to do so via datavault. The session object manages reading from and writing to the config file, and manages the datasets in this directory by calling methods in Dataset Class. 
+
+### Fields
+When initialized, a Session obj will contains `path`,`dirc`(absolutely path), `infofile`(session.info file in every data dirc), `dataset` and some tags and listeners for updating to other servers and clients (e.g. update for streaming).
 
 ### Dataset Class
-Dataset class inherits from the Object class so it does not really have anything to do with the Labrad server. It is the core of Datavault as this is basically the data structure Datavault handles. In real-life, we always use `NumpyDataset` instead of `Dataset` as NumpyDataset use Numpy to deal with data, which is both faster and provides more features. 
+Dataset class also inherits from the Object class. It is the core of Datavault as this is basically the data structure Datavault handles. In real-life, we always use `NumpyDataset` instead of `Dataset` as NumpyDataset use Numpy to deal with data, which is both faster and provides more features. 
 #### Fields
 Class fields include dataset `name`, `session`(initiate a new session obj), `datafile`(actual data file that ends in .csv), `inforfile`(contains parameters that ends in .ini file), `listeners`(that used to push updates when new info is received). For the data part, a new dataset is created with empty lists of `independents`, `dependents`, `parameters`, `comments`, `matrixrows`, and `matrixcolumns`. Note dataset can be used to store a list of independent variables and a corresponding dependent variable (e.g. Scanning laser freq and record PMT data) or an array that # of rows and columns is specified beforehand(e.g. Camera data)(I forgot how independent variable is saved, will come back to it). But one dataset cannot have it both. 
 
