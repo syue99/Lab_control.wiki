@@ -27,10 +27,13 @@ Datavault server class inherit from the LabradServer class just as all the other
 ## Sub-Classes 
 What makes Datavault different to other servers are the pretty complicated subclasses it implemented in the file. This includes `Session`, `Image`, and `Dataset` classes. All these classes contains a lot of functions that cannot be found unless you dig into the python files and are essential to understand the data-pipeline of Datavault. Here we give a brief introduction to all three classes. For details of each functions you still have to dig into the datavault_tables.py file. 
 ### Session Class
-Session class inherits from the Object class so it does not have anything to do with the Labrad server. One session object is created for each data directory accessed when a client requested to do so via datavault. The session object manages reading from and writing to the config file, and manages the datasets in this directory by calling methods in Dataset Class. 
+Session class inherits from the Object class so it does not have anything to do with the Labrad server. One session object is created for each data directory accessed when a client requested to do so via datavault. The session object manages reading from and writing to the config file, and manages the datasets in this directory by calling methods in Dataset Class. Basically you can view Session as a file explorer UI with a data editor that communicates with the client programs.
 
-### Fields
-When initialized, a Session obj will contains `path`,`dirc`(absolutely path), `infofile`(session.info file in every data dirc), `dataset` and some tags and listeners for updating to other servers and clients (e.g. update for streaming).
+#### Fields
+When initialized, a Session obj will contains `path`,`dirc`(absolutely path), `infofile`(session.info file in every data dirc), `parent_session`(used for parent directory), `dataset` and some tags and listeners for updating to other servers and clients (e.g. update for streaming). Datavault will keep a list of active sessions and will load them if they exist. (Kind of like finding the opened file explorers without opening a new one). 
+
+#### Methods
+A session obj has quite a lot of methods. I will talk about those that communicate with data-pipelines. These methods include `load`, `save` (both to session.ini), `newDataset`, `newMatrixDataset` (for small array data), `openDataset` (for all datasets, returned the dataset) and `updateTags` (seems to connect with different listeners and handle with add/update data with streaming rather than reloading)
 
 ### Dataset Class
 Dataset class also inherits from the Object class. It is the core of Datavault as this is basically the data structure Datavault handles. In real-life, we always use `NumpyDataset` instead of `Dataset` as NumpyDataset use Numpy to deal with data, which is both faster and provides more features. 
