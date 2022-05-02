@@ -12,4 +12,4 @@ Fig above shows the structures and the servers/clients used when we want to do t
 
 <img width="630" alt="Screen Shot 2022-05-01 at 9 44 49 PM" src="https://user-images.githubusercontent.com/35937780/166174983-0480f2fa-04d8-4768-923e-16789573484a.png">
 
-# Add a Pulser into the system
+## Add a Pulser into the system
