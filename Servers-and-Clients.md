@@ -3,6 +3,7 @@ In Labrad all submodules are divided into servers and clients. This classificati
 
 
 <img width="745" alt="Screen Shot 2022-05-01 at 9 32 22 PM" src="https://user-images.githubusercontent.com/35937780/166175205-f09d1d9d-e6f6-4745-919b-ceeea12147a3.png">
+
 ## Server
 
 
