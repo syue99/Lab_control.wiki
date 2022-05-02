@@ -1,4 +1,6 @@
 # Labrad Playground
+
+## Start with Datavault and Real Simple grapher.
 Although you can start the labrad even without any servers, you still need to run some basic servers and clients to get it do something. We always start with some simple data storing and display features first (basically manually record data from an imaginary experiment and get the "fake" data display and saved). 
 <img width="1235" alt="Screen Shot 2022-05-01 at 9 38 38 PM" src="https://user-images.githubusercontent.com/35937780/166174634-2423e578-733e-4d5c-993c-3584f496e240.png">
 
