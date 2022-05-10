@@ -12,10 +12,10 @@ In Labrad all submodules are divided into servers and clients. This classificati
 Servers provide services that user used in experiments. We can categorize servers into three types: 
 
 #### [Device Servers](Devices-with-Written-Servers)
-These are servers for devices from companies, or in a few specific cases homebuilt scientific equipment. We also referred them as control_instrument_servers
+These are servers for devices from companies, or in a few specific cases homebuilt scientific equipment. We also referred them as control_instrument_servers. (e.g. Camera, Pulser, AWG, etc.)
 
 #### [Abstract Device Servers](Abstract-Device-Servers)
-These are servers that are not associated with a specific piece of hardware, but handle tasks such as loading initial values, or running experiments, etc.
+These are servers that are not associated with a specific piece of hardware, but handle tasks such as loading initial values, or running experiments, etc.(e.g. Manager, Datavault, ParameterVault, etc.)
 
 #### **GPIB Servers** 
 These should be in the device servers but here in order to make it more general and user-friendly to all GPIB devices, Haffman people make some abstract device manager out from it. Although I(Fred) have never used them. But it might be useful for later development. 
