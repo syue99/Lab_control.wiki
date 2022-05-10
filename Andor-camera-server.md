@@ -16,6 +16,19 @@ To run the data-vault server, execute `python PATH-TO\servers\iXon_server\AndorS
 
 * pyqtgraph works faster if there are c and c++ compilers installed on the machine. To get them on Windows, install [MinGW](http://www.mingw.org/). 
 
+## Andor Server
+As the Andor server is implemented based on the Andor SDK (in C), most of the features we introduced below is mainly implemented in the Andor SDK and we basically just called them and built the data pipeline. It would be hard to implemented them from scratch but most scientific cameras should have these features available in the SDK. If more than one features below are not supported by the SDK, we would be cautious using them. 
+
+One might need to write a python wrapper if the original SDK does not support python, but it clearly would be better if the SDK/API support Python natively. Thanks to PyAndor (initially 3rd party, now official), we do not need to write python wrappers for Andor Camera.
+
+### Key features
+#### Live Display
+#### Trigger to start
+#### Kinetic Mode
+#### Set Shutter
+#### Set ROI, Temp, Exposure 
+
+
 ## GUI
 The server also provides a graphical user interface to view the streaming camera images. This is done directly instead of having a separate GUI client to speed up the display of live images. It can also set the exposure time, EM Gain, ROI of the camera and can save recording/images locally. All of the functionality can, of course, also be accessed through the server settings by calling server functions or change config file. This makes the GUI a semi-client as it is not an exact Client but carries a lot of the Client features. (Fred: This is because it is written by other people, personally I would write a client program for it.)
 
