@@ -24,6 +24,12 @@ One might need to write a python wrapper if the original SDK does not support py
 ### Key features
 #### Live Display
 #### Trigger to start
+#### Readout Mode
+In Andor Server one can set different Readout mode. Different modes have different binning/refreshing ways and results in features such as faster processing time/more accurate data. The graph below shows the different modes Andor provides:
+
+<img width="606" alt="Screen Shot 2022-05-10 at 10 00 25 AM" src="https://user-images.githubusercontent.com/35937780/167728218-ddcdbf41-2267-4a26-b354-64fbccd73aa4.png">
+
+One can check out Andor User Guide for more details. In Andor servers they can be easily set and viewed by `Set_Read_Mode(string Mode)` and `Get_Read_Mode()` functions in the server menus. But note changing modes might not be required for a fast CMOS as CMOS has a much faster processing time.
 #### Kinetic Mode
 #### Set Shutter
 #### Set ROI, Temp, Exposure 
