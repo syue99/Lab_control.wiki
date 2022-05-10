@@ -1,16 +1,26 @@
 ## Introduction
 
-The Andor Camera server interfaces with Andor CCD Cameras. It communicates via Andor SDK, which can only be used on a Windows machine. To access the SDK in python we load the DLL library with `ctypes`.
-
-The server also provides a graphical user interface to view the streaming camera images. This is done directly instead of having a separate GUI client to speed up the display of live images. It can also set the exposure time, EM Gain, ROI of the camera and can save recording/images locally. All of the functionality can, of course, also be accessed through the server settings by calling server functions or change config file. This makes the GUI a semi-client as it is not an exact Client but carries a lot of the Client features. (Fred: This is because it is written by other people, personally I would write a client program for it.)
+The Andor Camera server interfaces with Andor CCD Cameras. It talks to the Andor camera and also talks to the user via its accompanied PYQT GUI. It consists of several files with the structure shown below:
 
 <img width="606" alt="Screen Shot 2022-05-10 at 10 00 25 AM" src="https://user-images.githubusercontent.com/35937780/167646765-5bba2a3e-745e-4c7e-a77e-ed0f0773b1c2.png">
+
+Note that the bottom Andor SDK can only be used on a Windows machine. To access the SDK in python we load the DLL library with `ctypes`.
+
+### Running the server
+To run the data-vault server, execute `python PATH-TO\servers\iXon_server\AndorServer.py`
+
 
 ## Installation
 
 * Requires [pyqtgraph](http://www.pyqtgraph.org/)
 
 * pyqtgraph works faster if there are c and c++ compilers installed on the machine. To get them on Windows, install [MinGW](http://www.mingw.org/). 
+
+## GUI
+The server also provides a graphical user interface to view the streaming camera images. This is done directly instead of having a separate GUI client to speed up the display of live images. It can also set the exposure time, EM Gain, ROI of the camera and can save recording/images locally. All of the functionality can, of course, also be accessed through the server settings by calling server functions or change config file. This makes the GUI a semi-client as it is not an exact Client but carries a lot of the Client features. (Fred: This is because it is written by other people, personally I would write a client program for it.)
+
+
+
 
 
 
