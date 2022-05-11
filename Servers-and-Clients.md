@@ -40,7 +40,7 @@ There will be a list of required-server-dependencies for running different clien
 For our current system, all servers are in the server folder. We have the following servers available:
 * [Data_vault_tables (modified by us)](Datavault), 
 * [Paraneter_vault](Parameter-Vault), 
-* [iXon_server(Andor Servers)](Andor_camera), 
+* [iXon_server(Andor Servers)](Andor-camera-server), 
 * [Script_Scanner](script_scanner), 
 * [AWG](awg),
 * [Pulser](Pulser-Server),
