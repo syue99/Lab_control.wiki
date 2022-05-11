@@ -1,6 +1,6 @@
 ## Introduction
 
-The Andor Camera server interfaces with Andor CCD Cameras. It talks to the Andor camera and also talks to the user via its accompanied PYQT GUI. It consists of several files with the structure shown below:
+The Andor Camera server interfaces with Andor CCD Cameras. It talks to the Andor camera and also talks to the user via its accompanied PYQT GUI. It consists of 4 python files and a C SDK file (DLL) with the structure shown below:
 
 <img width="606" alt="Screen Shot 2022-05-10 at 10 00 25 AM" src="https://user-images.githubusercontent.com/35937780/167646765-5bba2a3e-745e-4c7e-a77e-ed0f0773b1c2.png">
 
@@ -23,14 +23,16 @@ One might need to write a python wrapper if the original SDK does not support py
 
 ### Key features
 #### Live Display
+Live Display is the most important features of a camera server. All cameras support this feature, but we need to integrate it into the Labrad system if we want to see ions and do spin-state detections at the same time, as otherwise Live display program and Labrad Clients for taking data will access camera simultaneously and cause deadlock problems. Once integrated into Labrad system, we can automatically pause the Live Display while taking data or even display the real time experimental data (it might be different format tho) on the Live GUI. As a result, we need an API to return the camera shots with low latency. With that we can implement the live display feature and show it on a GUI (see later GUI Section). For Andor server, we use the 
 #### Trigger to start
 #### Readout Mode
-In Andor Server one can set different Readout mode. Different modes have different binning/refreshing ways and results in features such as faster processing time/more accurate data. The graph below shows the different modes Andor provides:
+In Andor Server one can set different Readout mode. Different modes have different binning/refreshing ways and results in features such as faster processing time/more accurate data. For example, if the readout mode refresh horizontally line by line then it might leave lines of shadows that looked like false signal (will find a fig later), but if it refresh randomly such problems can be solved. Overall readout mode is particularly important when finding ions (as we do not want be fouled by false signals) and spin-state detection (as we want high fidelity). The graph below shows the different modes Andor provides:
 
 <img width="606" alt="Screen Shot 2022-05-10 at 5 53 01 PM" src="https://user-images.githubusercontent.com/35937780/167728558-f4205674-ef8d-4d9a-afe0-6cf8634056f0.png">
 
-One can check out Andor User Guide for more details. In Andor servers they can be easily set and viewed by `Set_Read_Mode(string Mode)` and `Get_Read_Mode()` functions in the server menus. But note changing modes might not be required for a fast CMOS as CMOS has a much faster processing time.
-#### Kinetic Mode
+One can check out Andor User Guide for more details. In Andor servers they can be easily set and viewed by `Set_Read_Mode(string Mode)` and `Get_Read_Mode()` functions in the server menus. But note changing modes might not be required if the default mode is good enough. (e.g. for a fast CMOS with low noise and high refreshing speed)
+
+#### Acquisition Mode (Kinetic Mode)
 #### Set Shutter
 #### Set ROI, Temp, Exposure 
 
