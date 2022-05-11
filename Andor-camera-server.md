@@ -43,7 +43,6 @@ The graph below shows the basic layout of the GUI.
 <img width="978" alt="Screen Shot 2022-05-10 at 11 53 14 PM" src="https://user-images.githubusercontent.com/35937780/167765883-7193cbc9-67e3-4a26-adea-0767e52c62af.png">
 
 
-
-
+<img width="350" alt="Screen Shot 2022-05-10 at 11 55 40 PM" src="https://user-images.githubusercontent.com/35937780/167766079-47600158-34e5-43b5-b696-163f7a735669.png">
 
 
