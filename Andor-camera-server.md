@@ -44,7 +44,17 @@ In Andor Server one can set different Readout mode. Different modes have differe
 
 One can check out Andor User Guide for more details. In Andor servers they can be easily set and viewed by `Set_Read_Mode(string Mode)` and `Get_Read_Mode()` functions in the server menus. But note changing modes might not be required if the default mode is good enough. (e.g. for a fast CMOS with low noise and high refreshing speed)
 
-#### Acquisition Mode (Fast Kinetic Mode)
+#### Acquisition Mode 
+In Andor server one can also set different Acquisition modes. Acquisition modes actually are just different combination of readout(binning) modes and the number and the timing details of acquisitions made.(e.g. see Kinetic Mode section). To simplify the process of controlling these acquisitions the Andor SDK has divided the acquisition process into several different Acquisition Modes: 
+<img width="816" alt="Screen Shot 2022-05-11 at 8 29 47 PM" src="https://user-images.githubusercontent.com/35937780/167968668-2334c77f-832b-46bf-97fa-a745643b2e05.png">
+
+Every different modes needs different parameters to pass in (this is the same for Andor Server as it needs to call the SDK). See charts below for details. (Also check User manual for more details)
+<img width="816" alt="Screen Shot 2022-05-11 at 8 30 01 PM" src="https://user-images.githubusercontent.com/35937780/167968739-e2b3fcae-4a71-4f22-a4f1-6740a291c9c7.png">
+
+
+##### Fast Kinetic Mode
+Fast Kinetic modes would be fast binning with external trigger and use local camera memory to save shots and push to the PC collectively
+
 #### Set ROI, Temp, Exposure, Shutter 
 
 
