@@ -85,10 +85,12 @@ print('waiting, needs to get TTLs to proceed with each image')
 ```
 
 #### Set ROI, Temp, Exposure, Shutter 
-These are basic settings that one needs to alter. It would be good if one can set them both by command lines and GUI. It would be better if GUI can reflects changes even when changes are made by command lines. 
+These are basic settings that one needs to alter. It would be good if one can set them both by command lines and GUI. It would be better if GUI can reflects changes even when changes are made by command lines. Graph above in LiveDisplay Section shows the general layout and graph below shows the ROI sections. It pops up after you click the ROI button. All of these functions can be implemented by PyQt.
+
+<img width="350" alt="Screen Shot 2022-05-10 at 11 55 40 PM" src="https://user-images.githubusercontent.com/35937780/167766079-47600158-34e5-43b5-b696-163f7a735669.png">
 
 ## GUI
-The Andor server also provides a graphical user interface to view the streaming camera images. This is done directly instead of having a separate GUI client to speed up the display of live images. It can also set the exposure time, EM Gain, ROI of the camera and can save recording/images locally. All of the functionality can, of course, also be accessed through the server settings by calling server functions or change config file. This makes the GUI a semi-client as it is not an exact Client but carries a lot of the Client features. (Fred: I guess they use this manner to transfer data without using Datavault. This might reduce latency.)
+The Andor server also provides a graphical user interface to view the streaming camera images. This is done directly instead of having a separate GUI client to speed up the display of live images. It can also set the exposure time, EM Gain, ROI of the camera and can save recording/images locally. All of the functionality can, of course, also be accessed through the server settings by calling server functions or change config file. This makes the GUI a semi-client as it is not an exact Client but carries a lot of the Client features. I guess they use this manner to transfer data without using Datavault. This might reduce latency.
 
 <img width="763" alt="Screen Shot 2022-05-11 at 9 15 52 PM" src="https://user-images.githubusercontent.com/35937780/167972656-4ffe60e6-c14c-4621-b464-ade01fa6be5b.png">
 
@@ -96,9 +98,6 @@ We reduce latency by avoiding image data to loop around data vault. But note tha
 <img width="543" alt="Screen Shot 2022-05-11 at 9 22 19 PM" src="https://user-images.githubusercontent.com/35937780/167973273-86b3aab6-b63a-4172-a420-3141c55967d3.png">
 
 
-Graph above in LiveDisplay Section shows the general layout and graph below shows the ROI sections. It pops up after you click the ROI button. All of these functions can be implemented by PyQt.
-
-<img width="350" alt="Screen Shot 2022-05-10 at 11 55 40 PM" src="https://user-images.githubusercontent.com/35937780/167766079-47600158-34e5-43b5-b696-163f7a735669.png">
 
 ## Resources
 One can check User manual for the features Andor SDK provides with explanations and Documentation for all the functions in the SDK.
