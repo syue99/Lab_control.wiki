@@ -92,7 +92,9 @@ The Andor server also provides a graphical user interface to view the streaming 
 
 <img width="763" alt="Screen Shot 2022-05-11 at 9 15 52 PM" src="https://user-images.githubusercontent.com/35937780/167972656-4ffe60e6-c14c-4621-b464-ade01fa6be5b.png">
 
-Cap:We reduce latency by avoiding image data to loop around data vault. (But note that processed data (e.g. 100 shots) still goes to datavault and is displayed at RSG in real time)
+We reduce latency by avoiding image data to loop around data vault. But note that processed data (e.g. 100 shots) still goes to datavault and is displayed at RSG in real time. See Graph below for structural illustration:
+<img width="543" alt="Screen Shot 2022-05-11 at 9 22 19 PM" src="https://user-images.githubusercontent.com/35937780/167973273-86b3aab6-b63a-4172-a420-3141c55967d3.png">
+
 
 Graph above in LiveDisplay Section shows the general layout and graph below shows the ROI sections. It pops up after you click the ROI button. All of these functions can be implemented by PyQt.
 
