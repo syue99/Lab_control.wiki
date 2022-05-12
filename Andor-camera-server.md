@@ -55,10 +55,15 @@ Every different modes needs different parameters to pass in (this is the same fo
 ##### Fast Kinetic Mode
 Fast Kinetic modes are provided by Andor as the fastest modes for us to use this EMCCD. It is very useful in the experiment as this is the fastest way to get image out with bearable delay time in the real experiment. The mode would be a combination of fast binning with **external trigger single shot**, and **using local camera memory** to save shots and **pushing to the PC collectively**. Note that the blackened feature is quite important features for doing the experiment. 
 
+![Untitled](https://user-images.githubusercontent.com/35937780/167974461-79cedba7-f46f-45d3-a6d2-6f93fb7ae96c.png)
+
+
 In order to use Kinetic Mode in an experiment, one needs to set up all the camera parameters (e.g. ROI, exposure time, etc.) and then set the acquisition mode to "Kinetic". One also have to specify how many shots are needed in every round of repetition in an experiment (e.g. 100 for a round of repetition). This number tells the camera when to complete shots taken and push the data to PC. See how to do an experiment page for more details. Also see the code below for reference:
 ```python
 
 #Get orignal ROI, Exp Time for resuming Live display after experiment
+
+
 cam_var['initial_exposure'] = cam.get_exposure_time()
 cam_var['initial_region'] = cam.get_image_region()    
 #Stop Livedisplay or previous jobs
