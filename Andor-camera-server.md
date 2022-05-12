@@ -53,15 +53,44 @@ Every different modes needs different parameters to pass in (this is the same fo
 
 
 ##### Fast Kinetic Mode
-Fast Kinetic modes would be fast binning with external trigger and use local camera memory to save shots and push to the PC collectively
+Fast Kinetic modes are provided by Andor as the fastest modes for us to use this EMCCD. It is very useful in the experiment as this is the fastest way to get image out with bearable delay time in the real experiment. The mode would be a combination of fast binning with **external trigger single shot**, and **using local camera memory** to save shots and **pushing to the PC collectively**. Note that the blackened feature is quite important features for doing the experiment. 
+
+In order to use Kinetic Mode in an experiment, one needs to set up all the camera parameters (e.g. ROI, exposure time, etc.) and then set the acquisition mode to "Kinetic". One also have to specify how many shots are needed in every round of repetition in an experiment (e.g. 100 for a round of repetition). This number tells the camera when to complete shots taken and push the data to PC. See how to do an experiment page for more details. Also see the code below for reference:
+```python
+
+#Get orignal ROI, Exp Time for resuming Live display after experiment
+cam_var['initial_exposure'] = cam.get_exposure_time()
+cam_var['initial_region'] = cam.get_image_region()    
+#Stop Livedisplay or previous jobs
+cam.abort_acquisition()
+
+
+#Set ROI and Exp Time
+cam.set_exposure_time(cam_var['identify_exposure'])
+image_region = (cam_var['horizontalBinning'],cam_var['verticalBinning'], cam_var['start_x'], cam_var['stop_x'], cam_var['start_y'], cam_var['stop_y'])
+
+pixels_x = (cam_var['stop_x'] - cam_var['start_x'] + 1)
+pixels_y = (cam_var['stop_y'] - cam_var['start_y'] + 1)
+cam.set_image_region(*image_region)
+
+#Set mode and number
+cam.set_acquisition_mode('Kinetics')
+cam.set_number_kinetics(cam_var['kinetic_number'])
+#Set trigger mode
+cam.set_trigger_mode('External')
+#Start 
+cam.start_acquisition()
+print('waiting, needs to get TTLs to proceed with each image')
+
+```
 
 #### Set ROI, Temp, Exposure, Shutter 
-
+These are basic settings that one needs to alter. It would be good if one can set them both by command lines and GUI. It would be better if GUI can reflects changes even when changes are made by command lines. 
 
 ## GUI
-The server also provides a graphical user interface to view the streaming camera images. This is done directly instead of having a separate GUI client to speed up the display of live images. It can also set the exposure time, EM Gain, ROI of the camera and can save recording/images locally. All of the functionality can, of course, also be accessed through the server settings by calling server functions or change config file. This makes the GUI a semi-client as it is not an exact Client but carries a lot of the Client features. (Fred: This is because it is written by other people, personally I would write a client program for it.)
+The Andor server also provides a graphical user interface to view the streaming camera images. This is done directly instead of having a separate GUI client to speed up the display of live images. It can also set the exposure time, EM Gain, ROI of the camera and can save recording/images locally. All of the functionality can, of course, also be accessed through the server settings by calling server functions or change config file. This makes the GUI a semi-client as it is not an exact Client but carries a lot of the Client features. (Fred: I guess they use this manner to transfer data without using Datavault. This might reduce latency.)
 
-
+Graph above shows the general layout and graph below shows the ROI sections. It pops up after you click the ROI button. All of these functions can be implemented by PyQt.
 
 <img width="350" alt="Screen Shot 2022-05-10 at 11 55 40 PM" src="https://user-images.githubusercontent.com/35937780/167766079-47600158-34e5-43b5-b696-163f7a735669.png">
 
