@@ -97,5 +97,6 @@ Graph above shows the general layout and graph below shows the ROI sections. It 
 ## Resources
 One can check User manual for the features Andor SDK provides with explanations and Documentation for all the functions in the SDK.
 [Andor_Users_Guide.pdf](https://github.com/syue99/Lab_control/files/8674262/Andor_Users_Guide.pdf)
+
 [andor SDK 3 Documentation.pdf](https://github.com/syue99/Lab_control/files/8674264/andor.SDK.3.Documentation.pdf)
 
