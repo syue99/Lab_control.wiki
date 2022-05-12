@@ -23,8 +23,20 @@ One might need to write a python wrapper if the original SDK does not support py
 
 ### Key features
 #### Live Display
-Live Display is the most important features of a camera server. All cameras support this feature, but we need to integrate it into the Labrad system if we want to see ions and do spin-state detections at the same time, as otherwise Live display program and Labrad Clients for taking data will access camera simultaneously and cause deadlock problems. Once integrated into Labrad system, we can automatically pause the Live Display while taking data or even display the real time experimental data (it might be different format though) on the Live GUI. As a result, we need an API to return the camera shots with low latency. With that we can implement the live display feature and show it on a GUI (see later GUI Section). For Andor server, we implement the `AndorVideo` class at the `AndorVideo.py` file with all the Pyqt5 Widgets and features (e.g. save image, change ROI). One can check the GUI section for more details. With Labrad command line/script interface, one can also call `startLiveDisplay()` for starting live Display. 
+Live Display is the most important features of a camera server. All cameras support this feature, but we need to integrate it into the Labrad system if we want to see ions and do spin-state detections at the same time, as otherwise Live display program and Labrad Clients for taking data will access camera simultaneously and cause deadlock problems. Once integrated into Labrad system, we can automatically pause the Live Display while taking data or even display the real time experimental data (it might be different format though) on the Live GUI. As a result, we need an API to return the camera shots with low latency(at least 30Hz, the faster the better). With that we can implement the live display feature and show it on a GUI (see later GUI Section). For Andor server, we implement the `AndorVideo` class at the `AndorVideo.py` file with all the Pyqt5 Widgets and features (e.g. save image, change ROI). One can check the GUI section for more details. With Labrad command line/script interface, one can also call `startLiveDisplay()` for starting live Display. 
+
+The graph below shows the basic layout of the GUI for our labrad system.
+<img width="978" alt="Screen Shot 2022-05-10 at 11 53 14 PM" src="https://user-images.githubusercontent.com/35937780/167765883-7193cbc9-67e3-4a26-adea-0767e52c62af.png">
+
 #### Trigger to start
+External triggers are necessary for taking experiment data. We need to control the timing of camera by TTL signals and hardware timing rather than CPU clocks. In Andor Server one can set different Trigger modes, including external trigger start (necessary), external trigger exposure (TTL controls the exposure time, optional), internal start, software start. One can set different mode by calling `Set_Trigger_Mode(string Mode)`, or set default trigger mode at config file, or call special acquisition modes (e.g. that requires external trigger) that we later discussed. 
+##### External Start
+Andor cameras have a port specifying for receiving TTL signals and depending on the Acquisition modes, it will do different jobs (e.g. take one shot or run continuously) after receiving the trigger, as shown by graph below:
+
+<img width="410" alt="Screen Shot 2022-05-11 at 8 12 27 PM" src="https://user-images.githubusercontent.com/35937780/167967231-e9e3085f-0c18-4d60-abe5-db07c62f27a9.png">
+
+As you can see from the graph, there is a read time after the camera takes the shot so TTL signals cannot be exactly as the exposure time. This read time is determined by the size of the images(the smaller the faster), the Readout Modes(how to scan the sensor) and Acquisition Modes (to push shots to PC or to save locally) we chose. (It can be quite slow for EMCCD, for our current experiment we need to wait for 10us+ for the readout.) 
+
 #### Readout Mode
 In Andor Server one can set different Readout mode. Different modes have different binning/refreshing ways and results in features such as faster processing time/more accurate data. For example, if the readout mode refresh horizontally line by line then it might leave lines of shadows that looked like false signal (will find a fig later), but if it refresh randomly such problems can be solved. Overall readout mode is particularly important when finding ions (as we do not want be fouled by false signals) and spin-state detection (as we want high fidelity). The graph below shows the different modes Andor provides:
 
@@ -32,17 +44,13 @@ In Andor Server one can set different Readout mode. Different modes have differe
 
 One can check out Andor User Guide for more details. In Andor servers they can be easily set and viewed by `Set_Read_Mode(string Mode)` and `Get_Read_Mode()` functions in the server menus. But note changing modes might not be required if the default mode is good enough. (e.g. for a fast CMOS with low noise and high refreshing speed)
 
-#### Acquisition Mode (Kinetic Mode)
-#### Set Shutter
-#### Set ROI, Temp, Exposure 
+#### Acquisition Mode (Fast Kinetic Mode)
+#### Set ROI, Temp, Exposure, Shutter 
 
 
 ## GUI
 The server also provides a graphical user interface to view the streaming camera images. This is done directly instead of having a separate GUI client to speed up the display of live images. It can also set the exposure time, EM Gain, ROI of the camera and can save recording/images locally. All of the functionality can, of course, also be accessed through the server settings by calling server functions or change config file. This makes the GUI a semi-client as it is not an exact Client but carries a lot of the Client features. (Fred: This is because it is written by other people, personally I would write a client program for it.)
 
-
-The graph below shows the basic layout of the GUI.
-<img width="978" alt="Screen Shot 2022-05-10 at 11 53 14 PM" src="https://user-images.githubusercontent.com/35937780/167765883-7193cbc9-67e3-4a26-adea-0767e52c62af.png">
 
 
 <img width="350" alt="Screen Shot 2022-05-10 at 11 55 40 PM" src="https://user-images.githubusercontent.com/35937780/167766079-47600158-34e5-43b5-b696-163f7a735669.png">
