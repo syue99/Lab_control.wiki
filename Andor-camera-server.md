@@ -94,4 +94,8 @@ Graph above shows the general layout and graph below shows the ROI sections. It 
 
 <img width="350" alt="Screen Shot 2022-05-10 at 11 55 40 PM" src="https://user-images.githubusercontent.com/35937780/167766079-47600158-34e5-43b5-b696-163f7a735669.png">
 
+## Resources
+One can check User manual for the features Andor SDK provides with explanations and Documentation for all the functions in the SDK.
+[Andor_Users_Guide.pdf](https://github.com/syue99/Lab_control/files/8674262/Andor_Users_Guide.pdf)
+[andor SDK 3 Documentation.pdf](https://github.com/syue99/Lab_control/files/8674264/andor.SDK.3.Documentation.pdf)
 
