@@ -91,9 +91,10 @@ These are basic settings that one needs to alter. It would be good if one can se
 The Andor server also provides a graphical user interface to view the streaming camera images. This is done directly instead of having a separate GUI client to speed up the display of live images. It can also set the exposure time, EM Gain, ROI of the camera and can save recording/images locally. All of the functionality can, of course, also be accessed through the server settings by calling server functions or change config file. This makes the GUI a semi-client as it is not an exact Client but carries a lot of the Client features. (Fred: I guess they use this manner to transfer data without using Datavault. This might reduce latency.)
 
 <img width="763" alt="Screen Shot 2022-05-11 at 9 15 52 PM" src="https://user-images.githubusercontent.com/35937780/167972656-4ffe60e6-c14c-4621-b464-ade01fa6be5b.png">
-We reduce latency by avoiding image data to loop around data vault. (But note that processed data (e.g. 100 shots) still goes to datavault and is displayed at RSG in real time)
 
-Graph above shows the general layout and graph below shows the ROI sections. It pops up after you click the ROI button. All of these functions can be implemented by PyQt.
+Cap:We reduce latency by avoiding image data to loop around data vault. (But note that processed data (e.g. 100 shots) still goes to datavault and is displayed at RSG in real time)
+
+Graph above in LiveDisplay Section shows the general layout and graph below shows the ROI sections. It pops up after you click the ROI button. All of these functions can be implemented by PyQt.
 
 <img width="350" alt="Screen Shot 2022-05-10 at 11 55 40 PM" src="https://user-images.githubusercontent.com/35937780/167766079-47600158-34e5-43b5-b696-163f7a735669.png">
 
