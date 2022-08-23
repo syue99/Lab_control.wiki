@@ -7,7 +7,7 @@ There are multiple ways of running LabRAD server. The easiest is to run this pyt
 ```python
 if __name__ == "__main__":
     from labrad import util
-    util.runServer( Pulser() )
+    util.runServer( Keysightawg() )
 ```
 
 So if you run this script in the command_line like `python PATH-TO\servers\control_instruments\awg\keysightawg.py` it will run this chunk of code.
