@@ -21,16 +21,16 @@ Download Github Desktop, log into our github group, in configure Git page enter 
 - control system (https://github.com/PreciselyQuantum/Lab_control) (Note you need to switch to ver-0.0 branch to get stable initial version code)
 
 ### Step3: Install Python and related packages
-* You can just copy the enviroment backup from our lab NAS system if you want a running system quick. But otherwise, you can follow the steps below.
+* You can just copy the environment backup from our lab NAS system if you want a running system quick. But otherwise, you can follow the steps below.
 * Download **Anaconda3**, and install it. During the install, **make sure that the option to Add Anaconda to my PATH environment variable is checked**, and it is installed in the user folder (`C:\Users\scientist\Anaconda3`).
 * Download [Build Tools for Visual Studio 2019](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2019), and install it with only all components in Visual C++ (including the Windows SDK).
-* After installation, create a new **python 3.6** environment in Anaconda3 called "code3". This can be done in Anaconda Navigator or via command line. [tutorial](https://conda.io/docs/user-guide/tasks/manage-environments.html) for details. Or you can type `conda create -n code3 python=3.6` in anaconda prompt
+* After installation, create a new **python 3.6** environment in Anaconda3 called "code3". This can be done in Anaconda Navigator or via the command line. [tutorial](https://conda.io/docs/user-guide/tasks/manage-environments.html) for details. Or you can type `conda create -n code3 python=3.6` in anaconda prompt
 * Open cmd and run `activate code3`.
 * Run `pip install pylabrad spinmob pycodestyle nose pyqt5 pyqtgraph pywin32 ok ipython matplotlib scipy numpy qt5reactor jupyter treedict==0.2.2 pyserial pyvisa sympy mcculw coverage Cython statsmodels pillow`.
 * Run `pip install qutip`.
 * You will need to change directory to `C:\Users\labuser\Anaconda3\envs\code3\Lib\site-packages\ok` and change all the files there with all files in ok_backup from the environment branch (will set up later) or back_up packages in the lab NAS system.
-* You will also need to install pyqt4 related packages if you want to run any file in the pyqt4-client. You will need to get a pyqt4 wheel file from the environment branch/backup. You will need to `pip install /directory/to/whl/file` and continue if there isn't any error messege. You will also need to run `pip install qt4reactor` and then change the file there with all files in qt4reactor from the environment branch/backup.
-* You can check the env.png to check the package versions of a running system and comapre it with your end if you had any trouble running some codes due to environement. Also, you can just copy the enviroment backup from our lab NAS system if you want a running system quick.
+* You will also need to install pyqt4 related packages if you want to run any file in the pyqt4-client. You will need to get a pyqt4 wheel file from the environment branch/backup. You will need to `pip install /directory/to/whl/file` and continue if there isn't any error message. You will also need to run `pip install qt4reactor` and then change the file there with all files in qt4reactor from the environment branch/backup. (Also you might need a sip.pyd and sipconfig.py file in the `C:\Users\labuser\Anaconda3\envs\code3\Lib\site-packages` dirc if you find an error message of not finding sip when running Pyqt4 related packages.)
+* You can check the env.png to check the package versions of a running system and compare it with your end if you had any trouble running some codes due to the environment. Also, you can just copy the environment backup from our lab NAS system if you want a running system quickly.
 
 
 ### Step4: Finalize and run LabRAD Manager
