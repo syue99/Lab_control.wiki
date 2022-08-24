@@ -12,7 +12,7 @@ if __name__ == "__main__":
 
 So if you run this script in the command_line like `python PATH-TO\servers\control_instruments\awg\keysightawg.py` it will run this chunk of code.
 
-## keysight_awg Server
+## Keysight_awg Server
 Similar to most other labrad servers, the awg server also calls the python API given by the manufacturer of the instrument (Keysight SD1) to realize different functions we need. Given the complicated configurations of an awg card, we will give a brief introduction to the AWG hardware, and the corresponding API respectively. We then talk about the functions of the awg server in detail. 
 
 ### Keysight AWG
@@ -59,12 +59,12 @@ Lastly, the AWG has a precision limit, namely the waveform's precision (amplitud
 #### Others
 Note that the AWG has some problems with maintaining an accurate phase for a long time(e.g. few seconds), even with it locked with a clock. This limits us from doing deep circuits.
 
-Also, the AWG connects with PC using a PCIE card and normally does not require a driver. But you have to power up the AWG before the PC is powered up, as otherwise, we find it hard to detect the AWG. Also sometimes the PC just cannot find it, you can restart the PC or check if the PCIE connection is proper or not (the green light would light when the connection is valid)
+Also, the AWG connects with PC using a PCI-E card and normally does not require a driver. But you have to power up the AWG before the PC is powered up, as otherwise, we find it hard to detect the AWG. Also sometimes the PC just cannot find it, you can restart the PC or check if the PCIE connection is proper or not (the green light would light when the connection is valid)
 
-One last thing is we have experienced two crashes with the AWG. You have to physically restart the AWG to get away from the crash by pressing the power botton. 
+One last thing is we have experienced two crashes with the AWG. You have to physically restart the AWG to get away from the crash by pressing the power button. 
 
+### Keysight SD1 (and HVI)
 
-
-
+The Keysight SD1 is the official software for the AWG. We use the python API for the keysight_awg server but it is also nice to first try to use and test the AWG with its default software with their nice GUI. 
 
 
