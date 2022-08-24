@@ -44,7 +44,26 @@ The graph above is an example of a combination of queue and triggers(beside the 
 
 #### Prescaling, Sampling Rates and Precisions
 
-Th
+The AWG takes a time series signal (even for modulation modes) and outputs an analog signal that follows this waveform. So how is the time units work here? By default, the AWG always plays with **the maximal sampling rate**. This varies for the two awg cards, as shown by table 1 below. 
+
+However, at the same time, we sometimes do not want the AWG to play with the max sampling rate, especially when the signal we played is magnitudes slower than the max sampling rate (e.g. especially in modulation modes). With this prescaling factor, we are able to slow down our sampling rates and thus can save massive data. This would be very useful as it first saves the time for computing and pushing waveforms and also saves the memory so we can have a longer waveform with more gates.   
+
+Lastly, the AWG has a precision limit, namely the waveform's precision (amplitudes in Voltage). Again this differs from the two models as shown in table 1. Basically the two models are similar in memory, it is just one has x2 precisions and the other one has x2 sampling rate. 
+
+| Model         | M3201A        | M3202A         |
+|---------------|---------------|----------------|
+| Sampling Rate | 500 MSample/s | 1000 MSample/s |
+| Time Interval | 2ns           | 1ns            |
+| Precision     | 16 bit        | 14 bit         |
+
+#### Others
+Note that the AWG has some problems with maintaining an accurate phase for a long time(e.g. few seconds), even with it locked with a clock. This limits us from doing deep circuits.
+
+Also, the AWG connects with PC using a PCIE card and normally does not require a driver. But you have to power up the AWG before the PC is powered up, as otherwise, we find it hard to detect the AWG. Also sometimes the PC just cannot find it, you can restart the PC or check if the PCIE connection is proper or not (the green light would light when the connection is valid)
+
+One last thing is we have experienced two crashes with the AWG. You have to physically restart the AWG to get away from the crash by pressing the power botton. 
+
+
 
 
 
