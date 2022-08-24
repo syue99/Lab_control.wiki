@@ -65,6 +65,11 @@ One last thing is we have experienced two crashes with the AWG. You have to phys
 
 ### Keysight SD1 (and HVI)
 
-The Keysight SD1 is the official software for the AWG. We use the python API for the keysight_awg server but it is also nice to first try to use and test the AWG with its default software with their nice GUI. 
+The Keysight SD1 is the official software for the AWG. We use the python API for the keysight_awg server but it is also nice to first try to use and test the AWG with its default software with their nice GUI. We will briefly introduce the software to make you get familiar with some of the functions and also illustrate an example of a good GUI.
 
+![Keysight_SD1_1](https://user-images.githubusercontent.com/35937780/186538004-1eb53ea7-92f8-42a1-a709-28256108219f.PNG)
+![Keysight_SD1_3](https://user-images.githubusercontent.com/35937780/186538033-94402839-d8c3-40f5-8272-6ea0d10715a4.PNG)
+
+
+![Keysight_SD1_4](https://user-images.githubusercontent.com/35937780/186538046-7657ee60-653a-4d9f-a26c-5fb18f6749c6.PNG)
 
