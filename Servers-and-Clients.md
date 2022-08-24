@@ -42,7 +42,7 @@ For our current system, all servers are in the server folder. We have the follow
 * [Paraneter_vault](Parameter-Vault), 
 * [iXon_server(Andor Servers)](Andor-camera-server), 
 * [Script_Scanner](script_scanner), 
-* [AWG](awg),
+* [AWG](Keysight)),
 * [Pulser](Pulser-Server),
 * [PicoScope](Picoscope)
 * [Stepper_motor](motor)
