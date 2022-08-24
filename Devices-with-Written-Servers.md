@@ -18,6 +18,6 @@ This is a list of devices that have servers and sometimes clients written for th
 * AVT G-032 B Camera Server
 * Rigol DG1022A Server
 * [PICOSCOPE](PicoScope)
-* [Agilent AWG M3201A/M3202A](Awg) 
+* [Agilent AWG M3201A/M3202A](Arbitrary Wave Generator(AWG)) 
 ### Homemade Hardware
 * Pulser [Server](Pulser-Server)
