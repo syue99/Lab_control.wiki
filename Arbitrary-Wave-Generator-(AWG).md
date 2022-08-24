@@ -16,14 +16,19 @@ So if you run this script in the command_line like `python PATH-TO\servers\contr
 Similar to most other labrad servers, the awg server also calls the python API given by the manufacturer of the instrument (Keysight SD1) to realize different functions we need. Given the complicated configurations of an awg card, we will give a brief introduction to the AWG hardware, and the corresponding API respectively. We then talk about the functions of the awg server in detail. 
 
 ### Keysight AWG
-As shown by the figure below, a keysight AWG card has four channels of output. Every output channel consists of a function generator (sine wave, square wave, triangular wave) and an awg generator, and these two generators can either be used separately or together via a fancy digital mixer. As a result, the awg card supports the following output modes:
+#### Hardware Structure and Output modes
+As shown by the figure below, a keysight AWG card has four channels of output. Every output channel consists of a function generator (sine wave, square wave, triangular wave) and an awg generator, and these two generators can either be used separately or together via a fancy digital mixer. 
+![AWG](https://user-images.githubusercontent.com/35937780/186524925-1fc3e55b-446b-4ac8-84fa-8e7ea259c2d3.PNG)
+As a result, the awg card supports the following output modes:
 1. Function generator (FG) output
 2. AWG direct output
 3. Amplitude modulation output (use FG for the carrier signal and use AWG for the amplitude)
 4. Phase modulation output (Similar to 3, not used by us)
 5. IQ modulation output (use FG for the carrier and two AWGs for the modulation)
 
-We use 1,2,3,5 on our servers. If you want to learn more about how these modulations work, feel free to check out the Keysight manual for the AWG.
+We use 1,2,3,5 on our servers. If you want to learn more about how these modulations work, feel free to check out the Keysight user manual section 1.2 [9018-04448.pdf](https://github.com/syue99/Lab_control/files/9419494/9018-04448.pdf).
+
+
 
 
 
