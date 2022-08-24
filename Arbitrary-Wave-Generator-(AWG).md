@@ -69,6 +69,7 @@ The Keysight SD1 is the official software for the AWG. We use the python API for
 
 ![Keysight_SD1_1](https://user-images.githubusercontent.com/35937780/186538004-1eb53ea7-92f8-42a1-a709-28256108219f.PNG)
 ![Keysight_SD1_3](https://user-images.githubusercontent.com/35937780/186538033-94402839-d8c3-40f5-8272-6ea0d10715a4.PNG)
+![Keysight_SD1_2](https://user-images.githubusercontent.com/35937780/186538743-eecf0024-5b7a-42e8-bc02-3793389d6e9a.PNG)
 
 
 ![Keysight_SD1_4](https://user-images.githubusercontent.com/35937780/186538046-7657ee60-653a-4d9f-a26c-5fb18f6749c6.PNG)
