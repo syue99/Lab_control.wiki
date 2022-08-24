@@ -29,7 +29,7 @@ This LabRAD wiki is supported by the following labs:
 * Learn how to run a script based [experiment](Run-an-experiment) with our current system
 * Understand the [data pipeline](data-pipeline) of our current system to get demanded data out from the experiments.
 * Complete the [tutorial](wiki/#tutorial) on how to interface with LabRAD and how to write LabRAD servers and clients.
-* [Devices](wiki/Devices-with-Written-Servers) that are ready to use with LabRAD (i.e. servers have been written for these devices and are freely available)
+* [Devices](Devices-with-Written-Servers) that are ready to use with LabRAD (i.e. servers have been written for these devices and are freely available)
 
 ## Tutorial
 
