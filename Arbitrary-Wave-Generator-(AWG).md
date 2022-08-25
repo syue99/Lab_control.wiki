@@ -13,7 +13,7 @@ if __name__ == "__main__":
 So if you run this script in the command_line like `python PATH-TO\servers\control_instruments\awg\keysightawg.py` it will run this chunk of code.
 
 ## Backgrounds
-Similar to most other labrad servers, the awg server also calls the python API given by the manufacturer of the instrument (Keysight SD1) to realize different functions we need. Given the complicated configurations of an awg card, we will give a brief introduction to the AWG hardware, and the corresponding API respectively. We then talk about the functions of the awg server in detail. 
+Given the complicated structures of an awg card, we will give a brief introduction to the AWG hardware, and the corresponding API respectively. We then talk about the functions of the awg server in detail. 
 
 ### Keysight AWG
 If you want to learn more about how the awg work in detail (e.g. modulation, trigger, prescale e.t.c), feel free to check out the Keysight user manual section 1.2 [9018-04448.pdf](https://github.com/syue99/Lab_control/files/9419494/9018-04448.pdf).
@@ -82,4 +82,16 @@ The graph above is the page for pushing the waves. You do that by uploading csv 
 ![Keysight_SD1_4](https://user-images.githubusercontent.com/35937780/186538046-7657ee60-653a-4d9f-a26c-5fb18f6749c6.PNG)
 
 ## Keysight_awg Server
+Similar to most other labrad servers, the awg server also calls the python API given by the manufacturer of the instrument (Keysight SD1) to realize different functions we need. As shown by the graph below, the server has a relatively simple structure. There is only one class in `keysight_awg.py` file that inherits the `labrad server` class. It gets information from config files in the config folder and gets helper functions (e.g. calculate the normal modes of the ions, get different gates' mathematical functions) from the util subfolder within the server folder. 
 
+![AWG_server](https://user-images.githubusercontent.com/35937780/186739914-ff7b73b1-e36b-4d46-9dd4-6dfebdd8520c.PNG)
+
+The AWG server is written in a task-oriented way such that we implement a new function for a task (e.g. play an arbitrary wave, a gate sequence, sideband cooling pulses) when needed. For now, we have the following tasks implemented:
+
+### Play a sine wave
+We want to use the awg as a DDS. So we use the FG part of the AWG to generate a sine wave. Similar to the pulser, by default when we start the awg server, the awg will play the sine wave according to the default setting specified in the config file. Also, the following methods can be called to control the sine wave output
+1. Amplitude: This method sets the amplitude voltage of the selected channel. It takes in a channel number and a voltage (in the form of labrad units) and can set the amplitude of the sine wave. Note that the voltage cannot be higher than the limit defined by the `channel_awg_amp_thres`. 
+2. Frequency:  This method sets the frequency of the selected channel. It takes in a channel number and a frequency (in the form of labrad units) and can set the frequency of the sine wave.
+3. Phase:  This method sets the relative phase of the selected channel. Note that the phases of the four channels are the same initially. It takes in a channel number and a phase (in the form of labrad units) and can set the phase of the sine wave.
+
+### Play an arbitrary wave
