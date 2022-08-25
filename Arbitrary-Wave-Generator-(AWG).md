@@ -95,3 +95,11 @@ We want to use the awg as a DDS. So we use the FG part of the AWG to generate a 
 3. Phase:  This method sets the relative phase of the selected channel. Note that the phases of the four channels are the same initially. It takes in a channel number and a phase (in the form of labrad units) and can set the phase of the sine wave.
 
 ### Play an arbitrary wave
+We want to use an arbitrary waveform for various purposes. We use the AWG generator here. More specifically, we use the API to do the following pipeline: load the waveform from an array/a file, then push it to the awg memory, and put it on the first of the queue. A more general pipeline is shown in the graph below, where fancier methods can be implemented based on this pipeline 
+
+![AWG_pipeline](https://user-images.githubusercontent.com/35937780/186747728-a7000e1c-e84e-47b4-9605-35fb7ba239a0.PNG)
+
+The following methods can be called to control the awg wave output
+4. AWG Play from File: This method plays a waveform on the selected channel. It takes in a channel number and a file directory (string). After running this method, the awg will load the form and play it repeatedly immediately. 
+12. AWG Play from Array: This method plays a waveform on the selected channel. It takes in a channel number and an array. After running this method, the awg will load the form and play it repeatedly immediately. 
+5. AWG stop: This method stops the awg signal of the selected channel and switches back to the FG modes (sine wave). It only takes in a channel number
