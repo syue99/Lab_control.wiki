@@ -12,7 +12,7 @@ if __name__ == "__main__":
 
 So if you run this script in the command_line like `python PATH-TO\servers\control_instruments\awg\keysightawg.py` it will run this chunk of code.
 
-## Keysight_awg Server
+## Backgrounds
 Similar to most other labrad servers, the awg server also calls the python API given by the manufacturer of the instrument (Keysight SD1) to realize different functions we need. Given the complicated configurations of an awg card, we will give a brief introduction to the AWG hardware, and the corresponding API respectively. We then talk about the functions of the awg server in detail. 
 
 ### Keysight AWG
@@ -80,4 +80,6 @@ The graph above is the page for setting the triggers. You can set the trigger ty
 The graph above is the page for pushing the waves. You do that by uploading csv files in this window. Once uploading to the awg memory, you can use the queue system as shown below to determine the cycles, triggers, and orders of how the awg would play the waves.
 
 ![Keysight_SD1_4](https://user-images.githubusercontent.com/35937780/186538046-7657ee60-653a-4d9f-a26c-5fb18f6749c6.PNG)
+
+## Keysight_awg Server
 
