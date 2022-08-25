@@ -65,12 +65,19 @@ One last thing is we have experienced two crashes with the AWG. You have to phys
 
 ### Keysight SD1 (and HVI)
 
-The Keysight SD1 is the official software for the AWG. We use the python API for the keysight_awg server but it is also nice to first try to use and test the AWG with its default software with their nice GUI. We will briefly introduce the software to make you get familiar with some of the functions and also illustrate an example of a good GUI.
+The Keysight SD1 is the official software for their AWGs. We use the python API for the keysight_awg server but it is also nice to first try to use and test the AWG with its default software with their nice GUI. We will briefly introduce the software to make you get familiar with some of the functions and also illustrate an example of a good GUI.
 
 ![Keysight_SD1_1](https://user-images.githubusercontent.com/35937780/186538004-1eb53ea7-92f8-42a1-a709-28256108219f.PNG)
-![Keysight_SD1_3](https://user-images.githubusercontent.com/35937780/186538033-94402839-d8c3-40f5-8272-6ea0d10715a4.PNG)
+
+The graph above is the main page for the SD1 software. Every hardware module will result in a pop-up window, as shown in the right part of the graph. In this pop-up window, you can control the waveshape (sin,cos,triangular,awg...) and the corresponding frequency domain parameters (e.g. freq, amp, phase). Note that for AWG waves you can only change the amplitude, all other domain parameters do not affect the output signal. Also, with modulations (set at the top part of the pop-up window), the domain parameters will become the parameters for the carrier signals (and the modulation signal is defined by the AWG signal).
+
 ![Keysight_SD1_2](https://user-images.githubusercontent.com/35937780/186538743-eecf0024-5b7a-42e8-bc02-3793389d6e9a.PNG)
 
+The graph above is the page for setting the triggers. You can set the trigger type, trigger port and etc. here.
+
+![Keysight_SD1_3](https://user-images.githubusercontent.com/35937780/186538033-94402839-d8c3-40f5-8272-6ea0d10715a4.PNG)
+
+The graph above is the page for pushing the waves. You do that by uploading csv files in this window. Once uploading to the awg memory, you can use the queue system as shown below to determine the cycles, triggers, and orders of how the awg would play the waves.
 
 ![Keysight_SD1_4](https://user-images.githubusercontent.com/35937780/186538046-7657ee60-653a-4d9f-a26c-5fb18f6749c6.PNG)
 
