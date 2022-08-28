@@ -122,6 +122,10 @@ The compilation pipeline is shown as the graph below: We are given a list of dif
 The graph below shows an example of a compilation of two different global MS-gates (both acting $\sigma_x \sigma_x$ interaction). The MS gate 1 and MS gate 2 are calculated and stick together rather than directly calculated. We make sure the two gates are phase continuous by making sure that every gate will output a small interval $\delta_t$ of 0 signal (as zoomed) so that the next gate will automatically be phase continuous when the phase is set to be 0. We fix the carrier signal to be 125MHz so that we know that $\delta_t< 8ns$, which is a negligible time interval not effecting the experiment. (As this AOM is fixed to be 125MHz, we compensate for the qubit frequency offsets by altering another AOM controlled by DDS). 
 ![awg_gate_demo](https://user-images.githubusercontent.com/35937780/187092370-d5496269-b8ef-4127-b9d9-2d8f6aae60bc.PNG)
 
-In this real experiment (Hamiltonian engineering of 4 ions), the gate 1 and gate 2 will be stick together in the fashion of gate1,gate2,gate1,gate2...., and using our stick and stack method we save a lot of time from calculating the entire time interval signal (tens of longer than the gate time), and thus making our compilation time under 20 ms for a 180 ms circuit. 
+In this real experiment (Hamiltonian engineering of 4 ions), the gate 1 and gate 2 will be stick together in the fashion of layers of gate1,gate2,gate1,gate2...., and using our stick and stack method we save a lot of time from calculating the entire time interval signal (tens of longer than the gate time), and thus making our compilation time under **20 ms** for a **180 ms** circuit. FYI: the graph below shows the equivalent circuit language of the 1 layer of such interaction (gate1, gate2 just as the graph above), which is composed of 4 entangling gates. So a 180ms (15 layers) circuit corresponds to 60 gates in the circuit language.
+![gate_compilation](https://user-images.githubusercontent.com/35937780/187093766-2c90e716-5a10-4d08-b309-629c27be4cf3.PNG)
+
+
+
 
 
