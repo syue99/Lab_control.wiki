@@ -113,19 +113,26 @@ We want to use the amplitude modulation modes to play the same complicated wavef
 3. (10)Stop AM: This method stops the AM signal of the selected channel and switches back to the FG modes (sine wave). It only takes in a channel number.
 
 ### Compile a gate sequence
+
+#### Phase Continouity
 One of the most important advantages of AWGs is that we can easily compile a sequence of gates, aka a circuit, and play them on AWGs. This process can be a pain in the butt if we use DDS as the phases of every gate in a circuit should be coherent, as shown by the fig below. The full time-domain control capabilities of AWGs guarantee to respect this continuity if the calculated waveforms are continuous in phase. 
 
 ![phase_continous](https://user-images.githubusercontent.com/35937780/187092957-520e1202-fe7b-4d40-af84-e6eadedf5b45.PNG)
 
+#### Compilation pipeline: Stick and Stack
 The compilation pipeline is shown as the graph below: We are given a list of different gates (can be single qubit gates or entangling gates), and we will compute a sequence of pulses that corresponds to the electronic signal we input to AOM to generate the corresponding gates. Note we have to control the start phase of every gate as this phase matters a lot in the interaction. A mismatched phase can generate incorrect interactions (e.g. a single qubit rotation in the Block-sphere around an incorrect axis). Traditionally, this is done by generating one waveform per input gate list. However, this can be very time costly when doing experiments, as it can take more than 50% of the time in a quantum computing experiment. So here we use a stick and stack method, where we guarantee the phase continuity by rounding on the gate time so that the start phase is always continuous with the previous one (unless another interaction is needed, and you change the start phase of the pulse). In this fashion, we can reuse all the historically calculated pulses and just combine them as the gate list requested and achieve orders of magnitudes faster compiling time.   
 
-The graph below shows an example of a compilation of two different global MS-gates (both acting $\sigma_x \sigma_x$ interaction). The MS gate 1 and MS gate 2 are calculated and stick together rather than directly calculated. We make sure the two gates are phase continuous by making sure that every gate will output a small interval $\delta_t$ of 0 signal (as zoomed) so that the next gate will automatically be phase continuous when the phase is set to be 0. We fix the carrier signal to be 125MHz so that we know that $\delta_t< 8ns$, which is a negligible time interval not effecting the experiment. (As this AOM is fixed to be 125MHz, we compensate for the qubit frequency offsets by altering another AOM controlled by DDS). 
+#### An example: Hamiltonian engineering with 4 ions
+The graph below shows an example of a compilation of two different global MS-gates acting on 4 ions (both acting $\sigma_x \sigma_x$ interaction). The MS gate 1 and MS gate 2 are calculated and stick together rather than directly calculated. We make sure the two gates are phase continuous by making sure that every gate will output a small interval $\delta_t$ of 0 signal (as zoomed) so that the next gate will automatically be phase continuous when the phase is set to be 0. We fix the carrier signal to be 125MHz so that we know that $\delta_t< 8ns$, which is a negligible time interval not effecting the experiment. (As this AOM is fixed to be 125MHz, we compensate for the qubit frequency offsets by altering another AOM controlled by DDS). 
 ![awg_gate_demo](https://user-images.githubusercontent.com/35937780/187092370-d5496269-b8ef-4127-b9d9-2d8f6aae60bc.PNG)
 
 In this real experiment (Hamiltonian engineering of 4 ions), the gate 1 and gate 2 will be stick together in the fashion of layers of gate1,gate2,gate1,gate2...., and using our stick and stack method we save a lot of time from calculating the entire time interval signal (tens of longer than the gate time), and thus making our compilation time under **20 ms** for a **180 ms** circuit. FYI: the graph below shows the equivalent circuit language of the 1 layer of such interaction (gate1, gate2 just as the graph above), which is composed of 4 entangling gates. So a 180ms (15 layers) circuit corresponds to 60 gates in the circuit language.
 ![gate_compilation](https://user-images.githubusercontent.com/35937780/187093766-2c90e716-5a10-4d08-b309-629c27be4cf3.PNG)
 
+#### IQ modulation
+Lastly, in order to further speed up the compilation time. The same feature is implemented with IQ modulation, as you can see from the graph above that the modulation signal is much smaller than the carrier frequency, and we can save a lot of data with IQ modulation. This makes our compilation even faster. **For a 10ms circuit with 500 random single and entangling gates (20 us each) that can be a test model for randomized benchmarking, the compilation time is around 300-500ms, which is 4 times faster than the AWG direct output (2s).** And this should take only ~20% of the experiment time if we repeat 100 times for every point, which should not be a problem for such experiment. 
 
-
+But note that this feature hasn't been tested on the ions, also it supports less gates (no pulse shaping) though one can later add into the system. (One should compare the signal output on the scope with AWG and IQ modulation and make sure they are the same using the same circuit and then try it on the ions. A tool for the rigol scope has been written and put in the github too, with some explanation [here]([ZL-125372298-280822-1553-16590.pdf](https://github.com/syue99/Lab_control/files/9440457/ZL-125372298-280822-1553-16590.pdf)
+)). 
 
 
