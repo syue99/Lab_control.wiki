@@ -115,7 +115,8 @@ We want to use the amplitude modulation modes to play the same complicated wavef
 ### Compile a gate sequence
 One of the most important advantages of AWGs is that we can easily compile a sequence of gates, aka a circuit, and play them on AWGs. This process can be a pain in the butt if we use DDS as the phases of every gate in a circuit should be coherent, as shown by the fig below. The full time-domain control capabilities of AWGs guarantee to respect this continuity if the calculated waveforms are continuous in phase. 
 
-![gate_demo](https://user-images.githubusercontent.com/35937780/187092349-aedba664-4730-4351-ae1f-5b76bcf3b805.png)
+![awg_gate_demo](https://user-images.githubusercontent.com/35937780/187092370-d5496269-b8ef-4127-b9d9-2d8f6aae60bc.PNG)
+
 
 The compilation pipeline is shown as the graph below: We are given a list of different gates (can be single qubit gates or entangling gates), and we will compute a sequence of pulses that corresponds to the electronic signal we input to AOM to generate the corresponding gates. Note we have to control the start phase of every gate as this phase matters a lot in the interaction. A mismatched phase can generate incorrect interactions (e.g. a single qubit rotation in the Block-sphere around an incorrect axis). Traditionally, this is done by generating one waveform per input gate list. However, this can be very time costly when doing experiments, as it can take more than 50% of the time in a quantum computing experiment. So here we use a stick and stack method, where we guarantee the phase continuity by rounding on the gate time so that the start phase is always continuous with the previous one (unless another interaction is needed, and you change the start phase of the pulse). In this fashion, we can reuse all the historically calculated pulses and just combine them as the gate list requested and achieve orders of magnitudes faster compiling time.   
 
