@@ -46,7 +46,7 @@ For our current system, all servers are in the server folder. We have the follow
 * [Pulser](Pulser-Server),
 * [PicoScope](Picoscope)
 * [Stepper_motor](motor)
-* [ThorlabCam(under construction)](ThorlabCam)
+* [ThorlabCam(under construction)]
 * [PMT](pmt)
 * Pulser_shutter
 
