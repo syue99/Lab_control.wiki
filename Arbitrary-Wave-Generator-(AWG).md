@@ -143,3 +143,8 @@ In this section we programmed our AWG to generate various multitone waveforms, m
 1. (8)Multi Order Sideband Cooling: This method uses the direct AWG output to generate a cooling signal for a multiple tone of multi order center of mass (COM) RSB transitions. It is used for cooling a single ion at high Lamb-Dicke regime but we seldomly use it anymore. It takes in a channel number, a Voltage (in the form of labrad units), a frequency for the carrier transition (for AOM to bridge the transition), a COM motional sideband frequency, and a number (int) for the number of orders we want to drive. It will output a multi-tone signal immediately after running and play repeatedly. 
 
 2. (9)Multi Ions Sideband Cooling: This method uses the direct AWG output to generate a cooling signal for a multiple tone of multiple motional modes of first order RSB transitions. It is used for cooling a chain of ions at relatively high Lamb-Dicke regime. It takes in a channel number, a Voltage (in the form of labrad units), a frequency for the carrier transition (for AOM to bridge the transition), a COM motional sideband frequency, and a number (int) for the number of ions we have in a chain(do not need to be exact). It will output a multi-tone signal immediately after running and play repeatedly.  
+
+
+## Resources
+One can check User manual for the features Keysight SD1 SDK provides with explanations and Documentation for all the functions in the SDK.
+[Keysight User Manual.pdf](https://github.com/syue99/Lab_control/files/9419494/9018-04448.pdf)
