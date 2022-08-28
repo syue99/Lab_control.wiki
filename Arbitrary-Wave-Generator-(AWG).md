@@ -132,7 +132,11 @@ In this real experiment (Hamiltonian engineering of 4 ions), the gate 1 and gate
 #### IQ modulation
 Lastly, in order to further speed up the compilation time. The same feature is implemented with IQ modulation, as you can see from the graph above that the modulation signal is much smaller than the carrier frequency, and we can save a lot of data with IQ modulation. This makes our compilation even faster. **For a 10ms circuit with 500 random single and entangling gates (20 us each) that can be a test model for randomized benchmarking, the compilation time is around 300-500ms, which is 4 times faster than the AWG direct output (2s).** And this should take only ~20% of the experiment time if we repeat 100 times for every point, which should not be a problem for such experiment. 
 
-But note that this feature hasn't been tested on the ions, also it supports less gates (no pulse shaping) though one can later add into the system. (One should compare the signal output on the scope with AWG and IQ modulation and make sure they are the same using the same circuit and then try it on the ions. A tool for the rigol scope has been written and put in the github too, with some explanation [here]([ZL-125372298-280822-1553-16590.pdf](https://github.com/syue99/Lab_control/files/9440457/ZL-125372298-280822-1553-16590.pdf)
-)). 
+But note that this feature hasn't been tested on the ions, also it supports less gates (no pulse shaping) though one can later add into the system. (One should compare the signal output on the scope with AWG and IQ modulation and make sure they are the same using the same circuit and then try it on the ions. A tool for the rigol scope has been written and put in the github too, with some explanation [ZL-125372298-280822-1553-16590.pdf](https://github.com/syue99/Lab_control/files/9440457/ZL-125372298-280822-1553-16590.pdf)
+). 
+
+#### Gate Compilation Method:
+1. (11)Compile_gates: This method uses the direct AWG output/IQ modulation(hasn't tested) to generate a gate sequence with single and two-qubit gates. It takes in a channel number, a Voltage (in the form of labrad units), a flag (int) if to use the IQ modulation, a number (int) for the number of repetitions on this circuit (usually the same as the number of repetitions set for the pulser) and a list of gates, for the supported gates can be checked and implemented in the `utility/gatedict.py` file. 
+
 
 
