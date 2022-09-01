@@ -4,6 +4,8 @@ In this page we talk about the logic and steps when we run a real experiment usi
 
 ## Clients and Servers: A recap in the experiment prospective
 Different than the [toy experiment](Labrad-Playground#add-a-pulser-into-the-system-a-toy-experiment) with a minimalistic fashion of the servers, a real experiment often wants a variety of servers and clients. Of course we eventually need to use all servers and clients in various experiments, but a rough classification of the "Core" servers that basically needs in every experiment include the followings:
+![experiment](https://user-images.githubusercontent.com/35937780/187826155-da527942-c7ad-4b53-a1b9-5689d157ae83.png)
+
 * [Abstract Devices Servers](Abstract-Device-Servers): These are servers that are not associated with a specific piece of hardware, but handle tasks such as loading initial values, or running experiments, etc.(e.g. Manager, Datavault, ParameterVault, etc.)
   * Labrad Manager: Talks with all servers and schedule tasks 
   * DataVault: Cope with all experimental data that we want to display/fit on RSG
