@@ -23,3 +23,8 @@ Different than the [toy experiment](Labrad-Playground#add-a-pulser-into-the-syst
   * Camera GUI(AndorVideo): Used to control and see images taken from a camera. This is not a client by itself though
 * Grapher: The clients for displaying and fitting experimental data quickly after the experiment. Experimental data update in real time.
 * Monitor Instrument Servers(Optional): These servers are used for monitoring the experiments' parameters. Sometimes include some feedback controls (e.g. PID) to stabilize some paramters. (e.g. wavemeters, drift trackers, [Picoscope](Picoscope)...)
+
+## Hardware timing: Revisit to the pulser sequences
+
+## Script Scanner: How we do an experiment
+
