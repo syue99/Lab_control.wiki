@@ -13,10 +13,13 @@ Fig above shows the structures and the servers/clients used when we want to do t
 <img width="630" alt="Screen Shot 2022-05-01 at 9 44 49 PM" src="https://user-images.githubusercontent.com/35937780/166174983-0480f2fa-04d8-4768-923e-16789573484a.png">
 
 ## Add a Pulser into the system
-With a pulser added into the system, things become more interesting and more like an experiment. For simplicity, we first talk about how to run the servers with only a pulser server and the datavault server. We add a grapher(RSG) server in the pipeline in the later section. The graph below shows a detailed version of the pipelines between the servers/clients when running the pulser and the datavault server. 
-![pulser_pipeline](https://user-images.githubusercontent.com/35937780/187801371-e1c22cce-12f8-41b3-afa8-b2af541dee4f.png)
+With a pulser added into the system, things become more interesting and more like an experiment. For simplicity, we first talk about how to run the servers with only a [pulser server](Pulser-server) with PMT connected, the [datavault server](DataVault), and the [grapher client](RSG). The graph below shows a detailed version of the pipelines between the servers/clients when running this setup. 
 
 Note that there are two ways to control the pulser. One way is to use the TTL/DDS GUI, which is a client program combined the [TTL GUI](TTL-Control-GUI)_and [DDS GUI](DDS-Control-GUI). In this GUI program, you can control the state of the TTL and DDS channels, and their current states (if set by the script codes or other users) will also be reflected in real time. This is a simple way to debug, test the experiment and to do simple TTL/DDS tasks such as loading the ions (by opening the ablation TTL), raise/lower trap voltages etc. But note that using the client GUI you can only change the state of the channels, you cannot generate pulses. The other way, which is using script codes, enables you to control both the states of the channels and generate pulses that are vital to our experiments. For the script details, check out the [pulser](Pulser-server) page. 
+
+Once you give commands to the pulser server, it controls an Opalkelly FPGA and it talks to the TTL and DDS channels that connects to the hardware instruments for the experiment such as switches, AOMs triggers ports for AWGs, or motors, and a **photomultiplier tube detector (PMTs)**. These instrument either detect the ions(PMT), or controls the ions(the rest examples above). For an example experiment, one might use the switch to turn on the laser cooling laser, and then use PMT to detect if the ions are in the trap or not. The [PMT](PMT) will collect the data, then send it to the datavault server, and then the datavault will notify the grapher so that the grapher can display the data. It completes our first data pipeline of a simple example experiment, while more complicated data pipelines will be introduced in the [datapipeline](data-pipeline) page. 
+
+
 
 
 
