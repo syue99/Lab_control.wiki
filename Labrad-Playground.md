@@ -19,8 +19,10 @@ With a pulser added into the system, things become more interesting and more lik
 Note that there are two ways to control the pulser. One way is to use the TTL/DDS GUI, which is a client program combined the [TTL GUI](TTL-Control-GUI)_and [DDS GUI](DDS-Control-GUI). In this GUI program, you can control the state of the TTL and DDS channels, and their current states (if set by the script codes or other users) will also be reflected in real time. This is a simple way to debug, test the experiment and to do simple TTL/DDS tasks such as loading the ions (by opening the ablation TTL), raise/lower trap voltages etc. But note that using the client GUI you can only change the state of the channels, you cannot generate pulses. The other way, which is using script codes, enables you to control both the states of the channels and generate pulses that are vital to our experiments. For the script details, check out the [pulser](Pulser-server) page. 
 ![combined_gui_exaxmple](https://user-images.githubusercontent.com/35937780/187808419-93c0bb29-1d54-474d-817a-5c147e2ae035.png) 
 A combined GUI for TTL states(open/off/automatic control) & DDS states(on/off/amp/freq/phase)
+
 ![TTL example](https://user-images.githubusercontent.com/35937780/187808501-b2eb99c7-3c03-4978-8d22-21e27635932b.png)
 A TTL pulse example in an experiment
+
 ![PMT GUI](https://user-images.githubusercontent.com/35937780/187808550-19bdf5de-ada2-4a47-88fa-05f8697e44fa.png)
 A PMT GUI example (we do not use the GUI in this pipeline though), the number in the middle is the photons collected
 
