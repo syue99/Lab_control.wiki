@@ -26,8 +26,9 @@ Different than the [toy experiment](Labrad-Playground#add-a-pulser-into-the-syst
 
 ## Hardware timing: Revisit to the pulser sequences
 
-## Script Scanner: How we do an experiment
+## Script Scanner: How an experiment file is executed
 
-# Write a scan-1d experiment (with camera) based on experiment class
+# Examples: 
+## Write a scan-1d experiment (with camera) based on experiment class
 
 # Future TO-DOs:
