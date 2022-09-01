@@ -68,6 +68,10 @@ The programs in the later folder use the newer Pyqt5 GUI interface and includes 
 
 We highly recommend writing the new GUI programs using the Pyqt5 interface even though the [tutorial](Writing-Gui-Clients) used Pyqt4 as they have more features and look nicer. But it's really up to you. 
  
-=== Static IP Addresses ===
+
+## Multiple computers in Labrad
+Labrad also support multiple computers logged in at the same time, they can communicate via internet (ssh)
+
+### Note: Static IP Addresses
 
 In order to utilize the full server/client functionality of LabRAD you want to set your computers to have static IP addresses.  This is not necessary if you are not using multiple computers in your experiment.
