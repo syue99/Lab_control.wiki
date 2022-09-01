@@ -21,9 +21,11 @@ Note that there are two ways to control the pulser. One way is to use the TTL/DD
 A combined GUI for TTL states(open/off/automatic control) & DDS states(on/off/amp/freq/phase)
 
 ![TTL example](https://user-images.githubusercontent.com/35937780/187808501-b2eb99c7-3c03-4978-8d22-21e27635932b.png)
+
 A TTL pulse example in an experiment
 
 ![PMT GUI](https://user-images.githubusercontent.com/35937780/187808550-19bdf5de-ada2-4a47-88fa-05f8697e44fa.png)
+
 A PMT GUI example (we do not use the GUI in this pipeline though), the number in the middle is the photons collected
 
 ![RSG_example](https://user-images.githubusercontent.com/35937780/187808614-de8bd10f-847b-4cba-b3aa-44c52556a84e.png)
