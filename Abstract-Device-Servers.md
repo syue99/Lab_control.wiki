@@ -1,9 +1,16 @@
-[Node Server](wiki/Node-Server)
+These are servers that are not associated with a specific piece of hardware, but handle tasks such as loading initial values, or running experiments, etc.(e.g. Manager, Datavault, ParameterVault, etc.) They include:
 
-[Registry Server](wiki/Registry-Server)
+Labrad Manager
 
-[Serial Server](wiki/Serial-Server)
+[Data Vault Server](Data-Vault-server)
 
-[Data Vault Server](wiki/Data-Vault-server)
+[Parameter Vault Server](Parameter-Vault-Server)
 
-[Parameter Vault Server](wiki/Parameter-Vault-Server)
+[Script Scanner]
+
+[Node Server](Node-Server)
+
+[Registry Server](Registry-Server)
+
+[Serial Server](Serial-Server)
+
