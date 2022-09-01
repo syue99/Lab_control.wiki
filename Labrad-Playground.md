@@ -14,6 +14,7 @@ Fig above shows the structures and the servers/clients used when we want to do t
 
 ## Add a Pulser into the system
 With a pulser added into the system, things become more interesting and more like an experiment. For simplicity, we first talk about how to run the servers with only a [pulser server](Pulser-server) with PMT connected, the [datavault server](DataVault), and the [grapher client](RSG). The graph below shows a detailed version of the pipelines between the servers/clients when running this setup. 
+![pulser_pipeline](https://user-images.githubusercontent.com/35937780/187806431-65cfc57f-63cc-4cf1-9061-bbed96da99a0.png)
 
 Note that there are two ways to control the pulser. One way is to use the TTL/DDS GUI, which is a client program combined the [TTL GUI](TTL-Control-GUI)_and [DDS GUI](DDS-Control-GUI). In this GUI program, you can control the state of the TTL and DDS channels, and their current states (if set by the script codes or other users) will also be reflected in real time. This is a simple way to debug, test the experiment and to do simple TTL/DDS tasks such as loading the ions (by opening the ablation TTL), raise/lower trap voltages etc. But note that using the client GUI you can only change the state of the channels, you cannot generate pulses. The other way, which is using script codes, enables you to control both the states of the channels and generate pulses that are vital to our experiments. For the script details, check out the [pulser](Pulser-server) page. 
 
