@@ -68,6 +68,8 @@ The programs in the later folder use the newer Pyqt5 GUI interface and includes 
 
 We highly recommend writing the new GUI programs using the Pyqt5 interface even though the [tutorial](Writing-Gui-Clients) used Pyqt4 as they have more features and look nicer. But it's really up to you. 
  
+## Clients and Servers in the prospective of doing an experiment:
+Check this (page)[Run-an-experiment]
 
 ## Multiple computers in Labrad
 Labrad also support multiple computers logged in at the same time, they can communicate via internet (ssh)
