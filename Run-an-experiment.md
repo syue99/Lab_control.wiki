@@ -28,3 +28,6 @@ Different than the [toy experiment](Labrad-Playground#add-a-pulser-into-the-syst
 
 ## Script Scanner: How we do an experiment
 
+# Write an experiment based on scan-class
+
+# Future TO-DOs:
