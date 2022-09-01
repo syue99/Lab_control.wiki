@@ -17,6 +17,17 @@ With a pulser added into the system, things become more interesting and more lik
 ![pulser_pipeline](https://user-images.githubusercontent.com/35937780/187806431-65cfc57f-63cc-4cf1-9061-bbed96da99a0.png)
 
 Note that there are two ways to control the pulser. One way is to use the TTL/DDS GUI, which is a client program combined the [TTL GUI](TTL-Control-GUI)_and [DDS GUI](DDS-Control-GUI). In this GUI program, you can control the state of the TTL and DDS channels, and their current states (if set by the script codes or other users) will also be reflected in real time. This is a simple way to debug, test the experiment and to do simple TTL/DDS tasks such as loading the ions (by opening the ablation TTL), raise/lower trap voltages etc. But note that using the client GUI you can only change the state of the channels, you cannot generate pulses. The other way, which is using script codes, enables you to control both the states of the channels and generate pulses that are vital to our experiments. For the script details, check out the [pulser](Pulser-server) page. 
+![combined_gui_exaxmple](https://user-images.githubusercontent.com/35937780/187808419-93c0bb29-1d54-474d-817a-5c147e2ae035.png) 
+A combined GUI for TTL states(open/off/automatic control) & DDS states(on/off/amp/freq/phase)
+![TTL example](https://user-images.githubusercontent.com/35937780/187808501-b2eb99c7-3c03-4978-8d22-21e27635932b.png)
+A TTL pulse example in an experiment
+![PMT GUI](https://user-images.githubusercontent.com/35937780/187808550-19bdf5de-ada2-4a47-88fa-05f8697e44fa.png)
+A PMT GUI example (we do not use the GUI in this pipeline though), the number in the middle is the photons collected
+
+![RSG_example](https://user-images.githubusercontent.com/35937780/187808614-de8bd10f-847b-4cba-b3aa-44c52556a84e.png)
+An example of RSG displaying real data collected by PMT 
+
+
 
 Once you give commands to the pulser server, it controls an Opalkelly FPGA and it talks to the TTL and DDS channels that connects to the hardware instruments for the experiment such as switches, AOMs triggers ports for AWGs, or motors, and a **photomultiplier tube detector (PMTs)**. These instrument either detect the ions(PMT), or controls the ions(the rest examples above). For an example experiment, one might use the switch to turn on the laser cooling laser, and then use PMT to detect if the ions are in the trap or not. The [PMT](PMT) will collect the data, then send it to the datavault server, and then the datavault will notify the grapher so that the grapher can display the data. It completes our first data pipeline of a simple example experiment, while more complicated data pipelines will be introduced in the [datapipeline](data-pipeline) page. 
 
