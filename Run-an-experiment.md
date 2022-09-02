@@ -1,6 +1,6 @@
 In this page we talk about the logic and steps when we run a real experiment using the Labrad. Please check out [playground](Labrad-Playground) for a more fundamental introduction on how to different [clients and servers](Servers-and-Clients) are used in labrad to do a simple toy experiment.
 
-# Overview
+# Backgrounds
 
 ## Clients and Servers: A recap in the experiment prospective
 Different than the [toy experiment](Labrad-Playground#add-a-pulser-into-the-system-a-toy-experiment) with a minimalistic fashion of the servers, a real experiment often wants a variety of servers and clients. Of course we eventually need to use all servers and clients in various experiments, but a rough classification of the "Core" servers that basically needs in every experiment include the followings:
@@ -25,6 +25,11 @@ Different than the [toy experiment](Labrad-Playground#add-a-pulser-into-the-syst
 * Monitor Instrument Servers(Optional): These servers are used for monitoring the experiments' parameters. Sometimes include some feedback controls (e.g. PID) to stabilize some paramters. (e.g. wavemeters, drift trackers, [Picoscope](Picoscope)...)
 
 ## Hardware timing: Revisit to the pulser sequences
+
+For any quantum experiment with ions, the operations are relatively short in the microsecond ~ millisecond levels. In order to do a quantum experiment, we desperately need a precise timing mechanism. A major problem with CPU is that the clock cycles of CPUs are dynamics, meaning the timing(inverse frequency) for a CPU can change as temperature/tasks changes. Also, due to the complicated nature of jobs a CPU takes care of, codes are executed by a scheduler program, which makes the timing of operations (e.g. changing the state of a TTL channel) to be indeterministic in the millisecond level. 
+
+As a result, we need to use FPGA, a different kind of "CPU", to mark the timing precisely in the nanosecond level. This is also referred as the hardware timing, as in a FPGA the timing is controlled by the hardware after programming. FPGA also has a fixed clock speed around 100-1000 MHz, which makes it avoid all of the problems we discussed above. However, as we are still programming our experiment on a CPU based computer, we need to program a series of pulse sequences and send them to the FPGA so that the FPGA can execute them. For details of the programming you can check this [page](Pulser-server#programming-a-pulse-sequence-)
+
 
 ## Script Scanner: How an experiment file is executed
 
