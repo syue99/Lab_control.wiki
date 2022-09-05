@@ -23,5 +23,7 @@ It gives command in the format of some bitstrings, where the details can be foun
 
 ## Resources:
 [Lin_Command_Manual.pdf](https://github.com/syue99/Lab_control/files/9486649/Lin_Command_Manual.pdf)
+
 [Lin_Command_GUI_Manual.pdf](https://github.com/syue99/Lab_control/files/9486651/Lin_Command_GUI_Manual.pdf)
+
 Link for the GUI software and other manuals: https://www.linengineering.com/products/stepper-motors/integrated-stepper-motors/silverpak-17ce-series
