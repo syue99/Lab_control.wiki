@@ -56,14 +56,14 @@ Contrary to the Servers, Clients uses services provided by the Servers to run ta
 
 ### Current GUI List
 In our system client programs are located in the pyqt4_clients and pyqt5_clients. The programs in the first folder use the old Pyqt4 GUI interface and includes most GUI of the instruments:
-* PMT GUI
+* [PMT GUI](pmt)
 * [DDS GUI](DDS-Control-GUI)
 * [TTL GUI](Switch-Control-GUI)
 * Combined DDS&TTL GUI
 
 The programs in the later folder use the newer Pyqt5 GUI interface and includes two big programs:
 * [RealSimpleGrapher](Rsg): real-time data display. Also modified by us
-* [Script_Scanner_GUI](Script_scanner_gui): a GUI for running experiment scripts, not really working now but should be useful
+* Script_Scanner_GUI: a GUI for running experiment scripts, not really working now but should be useful
 
 We highly recommend writing the new GUI programs using the Pyqt5 interface even though the [tutorial](Writing-Gui-Clients) used Pyqt4 as they have more features and look nicer. But it's really up to you. 
  
