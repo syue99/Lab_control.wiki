@@ -1,4 +1,4 @@
-This is a list of devices that have servers and sometimes clients written for them.  The polish on these servers varies, but they are functional. 
+This is a list of devices that have servers and sometimes clients written for them.  The polish on these servers varies, but they are functional. Some of the codes are not in this repo. But we can try to ask other groups for the code.
 
 ### Company Hardware
 * Agilent 33220A
@@ -12,6 +12,7 @@ This is a list of devices that have servers and sometimes clients written for th
 * Tektronix TDS1002B
 * Thorlabs PM100A
 * [APT Motor Server](APT-Motor-Server)
+* [SilverPack 17 Stepper_motor](motor)
 * [Andor Server Server](Andor-Camera-Server)
 * [Multiplexer and WS7 Wavemeter Server](Multiplexer-Server)
 * Multiplexer and WS-U Wavemeter Server
