@@ -46,9 +46,7 @@ For our current system, all servers are in the server folder. We have the follow
 * [Pulser](Pulser-Server),
 * [PicoScope](Picoscope)
 * [Stepper_motor](motor)
-* [ThorlabCam(under construction)]
 * [PMT](pmt)
-* Pulser_shutter
 
 If we want to provide new services, we need to write a new server file that inherits from LabradServer class. Tutorials on how to write a servers can be found [here](Writing-LabRAD-Servers). 
 
