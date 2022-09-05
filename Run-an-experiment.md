@@ -55,7 +55,7 @@ With the help of the scan class, every time we want to run an experiment, we wil
 
 # Examples: 
 ## Write a scan-1d experiment (with camera) based on experiment class
-`
+```python
 import numpy as np
 from time import localtime, strftime
 from labrad.units import WithUnit
@@ -153,5 +153,5 @@ class scan_experiment_1D_camera(experiment):
         if self.raw_data !=[]:
             np.savetxt("../servers/data_vault/__data__/"+self.dirc+"raw_data.csv", self.raw_data, delimiter=",", fmt="%s")
         self.script.finalize(cxn, context)
-`
+```
 # Future TO-DOs:
