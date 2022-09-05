@@ -316,5 +316,327 @@ class scan_experiment_1D_camera(experiment):
             np.savetxt("../servers/data_vault/__data__/"+self.dirc+"raw_data.csv", self.raw_data, delimiter=",", fmt="%s")
         self.script.finalize(cxn, context)
 ```
+The code below is a script for the microwave ramsey experiment written by Fred and Aaron together
+``` python
 
+# Fred and Aaron changed the code on July 30 
+# We want to use awg to drive the microwave to do Ramsey experiment  
+# We will write detailed documentation for future reference
+
+import labrad
+from labrad.units import WithUnit
+import time
+import numpy as np
+import sys
+sys.path.append("../servers/script_scanner/")
+from scan_experiment_1D_camera import scan_experiment_1D_camera
+from experiment import experiment
+from twisted.internet.threads import deferToThread
+import msvcrt
+from Andor_utils import start_camera, get_cam_status, save_analyze_imgs, start_live
+
+#Global variables in this script:
+
+# #of repeatitions when scanning every point
+repetitions_every_point=100
+
+# Check and change the following parameters before doing an experiment
+
+# Choose what to scan
+# TODO: Add suopport for scanning phase
+scan_var = 'time'
+#scan_var = 'freq'
+
+# How far the actual transition freq comparing with the carrier transition freq we defined (at 202 MHz on AOM)
+carrier_freq_offset=WithUnit(0.01-0.03,"MHz")
+
+# Microwave pi time: this time is fixed in the experiment
+microwavePiTime = WithUnit(0.0172,'ms')
+
+# Ramsey Idle time: this time vaires when doing time scan 
+qubit_evolution_time = WithUnit(20,'us')
+
+# the following parameters are used when you scan time/freq respectively
+
+if scan_var == 'time':
+    # # of points you scan in an experiment
+    Scan_points = 100
+    # start time and end time
+    scan_time_start=WithUnit(0.0,'ms')
+    scan_time_end=WithUnit(1, 'ms')
+    
+    # the freq you used when doing time scan
+    Scan_freq=WithUnit(202+ carrier_freq_offset["MHz"],'MHz')
+    parameter= {
+    'Scan_time_start':scan_time_start,
+    'Scan_time_end':scan_time_end,
+    'Scan_freq':Scan_freq,
+    'Scan_points':Scan_points,
+    'repetition at every point':repetitions_every_point,
+    'Raw_data_column_0':"scan freq",
+    "Raw_data_column_1-9":"RAW PMT Counts in 1ms with detection"
+    }
+
+if scan_var == 'freq':
+    Scan_points = 100
+    Scan_freq_start = WithUnit(201.95,'MHz')
+    Scan_freq_end = WithUnit(202.2,'MHz')
+    parameter= {
+    'Scan_freq_start':Scan_freq_start,
+    'Scan_freq_end':Scan_freq_end,
+    'scan_time':qubit_evolution_time,
+    'Scan_points':Scan_points,
+    'repetition at every point':repetitions_every_point,
+    'Raw_data_column_0':"scan freq",
+    "Raw_data_column_1-9":"RAW PMT Counts in 1ms with detection"
+    }
+
+#Define all experiment parameters, program as {('name','labrad unit'),....}
+
+
+
+
+
+
+
+
+
+#scripts for the scanning part. For now we will send a trigger pulser of 1ms from the TTL1 chanel of the pulser once it is runned
+class scan(experiment):
+    name = 'MicrowaveRamseyScan'
+    parameter_name = "DDS Freq"
+    required_parameters = [('cooling', 'detection_freq'),
+    ('cooling', 'detection_pwr'),
+    ('cooling', 'detection_time'),
+    ('cooling', 'doppler_cooling_pwr'),
+    ('cooling', 'doppler_cooling_time'),
+    ('cooling', 'far_detuned_cooling_pwr'),
+    ('cooling', 'far_detuned_cooling_time'),
+    ('cooling', 'far_detuned_pumping_pwr'),
+    ('cooling', 'optical_pumping_time'),
+    ('cooling', 'repumper_pumping_pwr'),
+    ('cooling', 'repumper_cooling_pwr'),
+    ('cooling', 'DDS_delay'),
+    ]
+    USEPMT = False
+    
+    
+    # parameters for camera
+    cam_var = {
+            'identify_exposure': WithUnit(1, 'ms'),
+            'start_x' : 896,
+            'stop_x' : 1095,
+            'start_y' : 68,
+            'stop_y' : 83,
+            'horizontalBinning' : 1,
+            'verticalBinning' : 16,
+            'kinetic_number' : repetitions_every_point,
+            'counter': 0,
+            'USEPMT' : USEPMT
+        }
+    
+
+    #Note the following function is used to load parameters from pv
+    #This is needed for all experiments that needs to use parameter vault
+    @classmethod
+    def all_required_parameters(cls):
+        parameters = set(cls.required_parameters )
+        parameters = list(parameters)
+        return parameters
+        
+        
+    #you program the experimental sequence here for DDS and TTL
+    #the logic here is to pack all the TTL/DDS command sequences of scanning 1 point together and send to FPGA on pulser
+    
+    #unit in ms, you will need to change the time to the correct para if you scan freq and vice versa
+    def program_main_sequence(self, scanfreq, scantime):
+        #We set up these values in the registry
+        far_detuned = self.parameters.cooling.far_detuned_cooling_time
+        doppler = self.parameters.cooling.doppler_cooling_time
+        detection = self.parameters.cooling.detection_time
+        optical_pumping_time = self.parameters.cooling.optical_pumping_time
+        
+        repumper_pumping_pwr = self.parameters.cooling.repumper_pumping_pwr
+        far_detuned_pumping_pwr = self.parameters.cooling.far_detuned_pumping_pwr
+        doppler_cooling_pwr = self.parameters.cooling.doppler_cooling_pwr
+        detection_pwr = WithUnit(-11,"dBm")
+        repumper_cooling_pwr = self.parameters.cooling.repumper_cooling_pwr
+        far_detuned_cooling_pwr = self.parameters.cooling.far_detuned_cooling_pwr
+        
+        
+        #repumping freqs are calculated using detection freq
+        detection_freq = WithUnit(139.5,"MHz")
+        repumper_pumping_freq = detection_freq*2 - WithUnit(120.6-1,"MHz")
+        far_detuned_puming_freq = WithUnit(270.7+1,"MHz") -detection_freq
+        doppler_cooling_freq = detection_freq - WithUnit(4.5, 'MHz')
+                
+        DDS_delay = self.parameters.cooling.DDS_delay
+        # in the original function scantime is a unitless values
+        # we make scantime a value with unit
+        scantime = WithUnit(scantime,"ms") + DDS_delay
+
+        #we define the following times for keeping track of different state of the experiment
+        cooling_stop_at = far_detuned+WithUnit((0.4), 'ms')+WithUnit(0.1, 'ms')
+        # we add 10us to wait 
+        optical_pumping_stop_at = cooling_stop_at + optical_pumping_time + WithUnit(45, 'us')
+        second_MW_drive_start_at = optical_pumping_stop_at+microwavePiTime/2+scantime 
+        
+        #we add 100 us wait time (if we use raman we need to wait much longer)
+        camera_start_at = second_MW_drive_start_at + microwavePiTime/2+ WithUnit(2000, 'us')
+        
+        #this is always needed if you want to start a new sequence
+        self.pulser.new_sequence()
+
+        # MW pi/2 we minus 500ns for the TTL to open AWG
+        self.pulser.add_ttl_pulse('TTL3', optical_pumping_stop_at-WithUnit(0.0005, 'ms') , microwavePiTime/2)
+        
+        # MW pi pulse for echo
+        #self.pulser.add_ttl_pulse('TTL3', far_detuned+WithUnit(0.55-0.0005, 'ms')+scantime/2, WithUnit(microwavePiTime,'ms'))
+        
+        # MW pi/2
+        self.pulser.add_ttl_pulse('TTL3', second_MW_drive_start_at-WithUnit(0.0005, 'ms'), microwavePiTime/2)
+
+        #Camera Trigger
+        self.pulser.add_ttl_pulse('TTL6', camera_start_at, detection)
+        self.pulser.add_ttl_pulse('TTL2', camera_start_at, detection)
+        
+        #extend sequence
+        self.pulser.extend_sequence_length(WithUnit(7.5, 'ms'))
+
+        
+        #you add DDS pluse by the following code: [(DDS pulse 1),(DDS pulse 2),..]
+        #for DDS pulse, you program by (name,start_time,duration,freq,power,phase,ramp freq, ramp pow)
+        
+        DDS = [
+        #far_detuned/repumper Cooling
+        ('DDS7', WithUnit(0.001, 'ms'), far_detuned, repumper_pumping_freq, repumper_cooling_pwr, WithUnit(0.0, 'deg'), WithUnit(0, 'MHz'),WithUnit(0, 'dB')),
+        ('DDS8', WithUnit(0.001, 'ms'), far_detuned, far_detuned_puming_freq, far_detuned_cooling_pwr, WithUnit(0.0, 'deg'), WithUnit(0, 'MHz'),WithUnit(0, 'dB')),
+        #Doppler Cooling
+        ('DDS6', -doppler+far_detuned+WithUnit((0.2), 'ms'), doppler, doppler_cooling_freq, doppler_cooling_pwr, WithUnit(0.0, 'deg'), WithUnit(0, 'MHz'),WithUnit(0, 'dB')),
+        ('DDS6', far_detuned+WithUnit((0.25), 'ms'), WithUnit(0.05, 'ms'), doppler_cooling_freq, doppler_cooling_pwr + WithUnit(-2.0, 'dBm'), WithUnit(0.0, 'deg'), WithUnit(0, 'MHz'),WithUnit(0, 'dB')),
+        ('DDS6', far_detuned+WithUnit((0.3), 'ms'), WithUnit(0.1, 'ms'), doppler_cooling_freq, doppler_cooling_pwr + WithUnit(-4.0, 'dBm'), WithUnit(0.0, 'deg'), WithUnit(0, 'MHz'),WithUnit(0, 'dB')),
+        ('DDS6', far_detuned+WithUnit((0.4), 'ms'), WithUnit(0.1, 'ms'), doppler_cooling_freq, doppler_cooling_pwr + WithUnit(-6.0, 'dBm'), WithUnit(0.0, 'deg'), WithUnit(0, 'MHz'),WithUnit(0, 'dB')),
+        
+        #Optical pumping
+        ('DDS7', cooling_stop_at, optical_pumping_time, repumper_pumping_freq, repumper_pumping_pwr, WithUnit(0.0, 'deg'), WithUnit(0, 'MHz'),WithUnit(0, 'dB')),
+        ('DDS8', cooling_stop_at, optical_pumping_time, far_detuned_puming_freq, far_detuned_pumping_pwr, WithUnit(0.0, 'deg'), WithUnit(0, 'MHz'),WithUnit(0, 'dB')),
+        
+        #Microwave is here, but we will use TTL3 to trigger the window in this time period
+        
+        #detection
+        ('DDS6', camera_start_at, detection, detection_freq, detection_pwr, WithUnit(0.0, 'deg'), WithUnit(0, 'MHz'),WithUnit(0, 'dB'))
+        ]
+        # program DDS
+        self.pulser.add_dds_pulses(DDS)
+        # you need this to compile the acutal sequence you programmed
+        self.pulser.program_sequence()    
+        
+        
+        
+
+    
+        
+
+
+    def initialize(self, cxn, context, ident):
+        try:
+            self.pulser = self.cxn.pulser
+            #self.pmt = self.cxn.normalpmtflow
+            self.awg = self.cxn.keysight_awg
+            self.cam = self.cxn.andor_server
+            self.dv = self.cxn.data_vault
+        except Exception as e:
+            print(e)
+        #refresh pv
+        self.pv = self.cxn.parametervault
+        self.pv.reload_parameters()
+        # Initialize AWG for microwave
+        # note awg chanel 3 is tied with microwave
+        self.awg.amplitude(3,WithUnit(1.49,"V"))
+        self.pulser.switch_manual('TTL3',False)
+        self.pulser.switch_auto('TTL3')
+        print('init, set up pulser')
+
+    def run(self, cxn, context, scanvalue):
+        # this is used for stop the experiment with esc key
+        if msvcrt.kbhit():
+            if ord(msvcrt.getch()) == 27:
+                print('exit the experiment')
+                self.should_stop = True
+        print('scanning at '+str(scanvalue))
+        
+        #you can program the sequence in the program_main_sequence function
+        if scan_var == 'freq':
+            #we need to reconfigure AWG here:
+            #print(scanvalue)
+            self.awg.frequency(3,scanvalue)
+            self.program_main_sequence(scanfreq = scanvalue['MHz'],scantime=qubit_evolution_time['ms'])
+        elif scan_var == 'time':
+            #we need to reconfigure AWG here:
+            self.awg.frequency(3,Scan_freq)
+            self.program_main_sequence(scanfreq= Scan_freq['MHz'], scantime = scanvalue['ms'])
+        
+        #you set TTL channels you needed to be auto to control them 
+        self.pulser.switch_auto('TTL3')
+        self.pulser.switch_auto('TTL2')
+        self.pulser.switch_auto('TTL6')   
+        
+        
+        #config camera
+        start_camera(self.cam, self.cam_var)
+
+        #you play the sequence for n times (n=100 here), i.e. number of repeatitions per scan point.
+        self.pulser.start_number(repetitions_every_point)
+
+        #you wait the sequence to be done
+        self.pulser.wait_sequence_done()
+        self.pulser.stop_sequence()
+
+        # get results: PMT or Camera
+        if self.USEPMT ==True:
+            readout = self.pulser.get_readout_counts()
+            count = np.array(readout)#[readout>15]
+            avg_count = np.average(count) 
+            get_cam_status(self.cam)
+            save_analyze_imgs(self.cam, self.cam_var, self.dirc)
+            avg_image = []
+        
+        else:
+            start_time = time.time()
+            get_cam_status(self.cam)
+            print("wait cam--- %s seconds ---" % (time.time() - start_time))
+            start_time = time.time()
+            readout,avg_image = save_analyze_imgs(self.cam, self.cam_var, self.dirc)
+            #print(readout)
+            count = np.array(readout)#[readout>15]
+            avg_count = np.average(count)     
+            print("process data--- %s seconds ---" % (time.time() - start_time))
+        
+        
+
+        #you switch back the TTL channels into manual
+        self.pulser.switch_manual('TTL3')
+        self.pulser.switch_manual('TTL2')
+        self.pulser.switch_manual('TTL6')
+        return [avg_count,readout, avg_image]
+        
+
+
+    def finalize(self, cxn, context):
+        print('finalize')
+
+  
+
+if __name__ == '__main__':
+    cxn = labrad.connect()
+    scanner = cxn.scriptscanner
+    ###: you set the scan freqeuncy and data points needed here
+    if scan_var=='freq':
+        exprt = scan_experiment_1D_camera(scan, parameter, Scan_freq_start['MHz'], Scan_freq_end['MHz'], Scan_points, 'MHz')
+    elif scan_var=='time':
+        exprt = scan_experiment_1D_camera(scan, parameter, scan_time_start['ms'], scan_time_end['ms'], Scan_points, 'ms')
+    ident = scanner.register_external_launch(exprt.name)
+    exprt.execute(ident)
+
+```
 # Future TO-DOs:
