@@ -14,7 +14,7 @@ if __name__ == "__main__":
 The graph below shows the structures of the script_scanner server and client. The script scanner server is a quite complicated one, as there are three different classes within the server, and two of them are in a separate file. These classes are used to store scripts, show status of a script and for scheduling a queue of scripts. It also has a GUI to show the information and to select/queue scripts and to start and pause experiments. 
 ![script_scanner](https://user-images.githubusercontent.com/35937780/188356846-99b18891-2a7c-41e6-8d1c-c4bede8f8535.png)
 
-## Some of the key Methods
+## Some of the key Methods (the number in the bracket is the method number in the server menus)
 1. (0)get_available_scripts: return all scripts that are registered in the script scanner (external scripts we always used do not show up unless registered)
 2. (1)get_script_parameters: return the parameters of a script. Would go together if we have parameter vault connected with the experiment. 
 3. (2)get_running: Returns the list of currently running scripts and their IDs
