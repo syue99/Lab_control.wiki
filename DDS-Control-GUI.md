@@ -13,6 +13,9 @@ Unlike the TTL GUI that you can change status during an experiment. It is **high
 
 The first time the client is launched, it will display all of the available DDS channels. The list of channels to display can be provided in the [Registry](https://github.com/djgorman/Haeffner-Lab-LabRAD-Tools/wiki/Registry-Server) in ```/Clients/DDS Control/display_channels```. The order of the displayed channels can also be changed there. The number of widgets in each row can be changed in ```/Clients/DDS Control/widgets_per_row```
 
+# GUI layouts:
+![unnamed (1)](https://user-images.githubusercontent.com/35937780/188360623-90e35d6e-1d6c-4a31-9f7a-a20babcc3eaa.png)
+
 ### Version Tracking
 
 #### Version 1.0
