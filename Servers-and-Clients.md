@@ -45,7 +45,8 @@ For our current system, all servers are in the server folder. We have the follow
 * [AWG](Arbitrary-Wave-Generator-(AWG)),
 * [Pulser](Pulser-Server),
 * [PicoScope](Picoscope)
-* [Stepper_motor](motor)
+* [SilverPack 17 Stepper_motor](motor)
+* [APT-Motor-Server](APT-Motor-Server)
 * [PMT](pmt)
 
 If we want to provide new services, we need to write a new server file that inherits from LabradServer class. Tutorials on how to write a servers can be found [here](Writing-LabRAD-Servers). 
