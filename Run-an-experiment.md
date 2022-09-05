@@ -55,6 +55,162 @@ With the help of the scan class, every time we want to run an experiment, we wil
 
 # Examples: 
 ## Write a scan-1d experiment (with camera) based on experiment class
+Here is the code for the [experiment class](https://github.com/syue99/Lab_control/blob/master/servers/script_scanner/experiment.py)
+
+```python
+import traceback
+import labrad
+from treedict import TreeDict
+from six import iteritems
+from experiment_info import experiment_info
+
+
+class experiment(experiment_info):
+
+# initialization of the class
+# you see we want to load cxn(command line for talking with labrad manager), pv(parameter), sc(script scanner), context(for labrad signals)
+
+    def __init__(self, name=None, required_parameters=None, cxn=None,
+                 min_progress=0.0, max_progress=100.0,):
+        required_parameters = self.all_required_parameters()
+        super(experiment, self).__init__(name, required_parameters)
+        self.cxn = cxn
+        self.pv = None
+        self.sc = None
+        self.context = None
+        self.min_progress = min_progress
+        self.max_progress = max_progress
+        self.should_stop = False
+
+# connect to cxn 
+    def _connect(self):
+        if self.cxn is None:
+            try:
+                self.cxn = labrad.connect()
+            except Exception as error:
+                error_message = error + '\n' + "Not able to connect to LabRAD"
+                raise Exception(error_message)
+        try:
+            self.sc = self.cxn.servers['ScriptScanner']
+        except KeyError as error:
+            error_message = error + '\n' + "ScriptScanner is not running"
+            raise KeyError(error_message)
+        try:
+            self.pv = self.cxn.servers['ParameterVault']
+        except KeyError as error:
+            error_message = error + '\n' + "ParameterVault is not running"
+            raise KeyError(error_message)
+        try:
+            self.context = self.cxn.context()
+        except Exception as error:
+            error_message = error + '\n' + "self.cxn.context is not available"
+            raise Exception(error_message)
+
+# excuete an experiment, you start with connecting labrad, initialize, run, finalize (implemented by subclasses)
+# If we meet exception, we try to catch the message and shut down the experiment properly
+    def execute(self, ident):
+        """Executes the experiment."""
+        self.ident = ident
+        try:
+            self._connect()
+            self._initialize(self.cxn, self.context, ident)
+            self._run(self.cxn, self.context)
+            self._finalize(self.cxn, self.context)
+        except Exception as e:
+            reason = traceback.format_exc()
+            print(reason)
+            if hasattr(self, 'sc'):
+                self.sc.error_finish_confirmed(self.ident, reason)
+        finally:
+            if hasattr(self, 'cxn'):
+                if self.cxn is not None:
+                    self.cxn.disconnect()
+                    self.cxn = None
+
+    def _initialize(self, cxn, context, ident):
+        self._load_required_parameters()
+        self.initialize(cxn, context, ident)
+        self.sc.launch_confirmed(ident)
+
+    def _run(self, cxn, context):
+        self.run(cxn, context)
+
+    def _load_required_parameters(self, overwrite=False):
+        d = self._load_parameters_dict(self.required_parameters)
+        self.parameters.update(d, overwrite=overwrite)
+
+    def _load_parameters_dict(self, params):
+        """Loads the required parameter into a treedict."""
+        d = TreeDict()
+        for collection, parameter_name in params:
+            try:
+                value = self.pv.get_parameter(collection, parameter_name)
+            except Exception as e:
+                print(e)
+                message = "In {}: Parameter {} not found among Parameter Vault parameters"
+                raise Exception(message.format(self.name, (collection, parameter_name)))
+            else:
+                d['{0}.{1}'.format(collection, parameter_name)] = value
+        return d
+
+    def set_parameters(self, parameter_dict):
+        """Can reload all parameter values from parameter_vault.
+        Alternatively, can replace parameters with values from the provided parameter_dict.
+        """
+        if isinstance(parameter_dict, dict):
+            udpate_dict = TreeDict()
+            for (collection, parameter_name), value in iteritems(parameter_dict):
+                udpate_dict['{0}.{1}'.format(collection, parameter_name)] = value
+        elif isinstance(parameter_dict, TreeDict):
+            udpate_dict = parameter_dict
+        else:
+            message = "Incorrect input type for the replacement dictionary"
+            raise Exception(message)
+        self.parameters.update(udpate_dict)
+
+    def reload_some_parameters(self, params):
+        d = self._load_parameters_dict(params)
+        self.parameters.update(d)
+
+    def reload_all_parameters(self):
+        self._load_required_parameters(overwrite=True)
+
+    def _finalize(self, cxn, context):
+        self.finalize(cxn, context)
+        self.sc.finish_confirmed(self.ident)
+
+    # useful functions to be used in subclasses
+    @classmethod
+    def all_required_parameters(cls):
+        return []
+
+    def pause_or_stop(self):
+        """Allows to pause and to stop the experiment."""
+        self.should_stop = self.sc.pause_or_stop(self.ident)
+        if self.should_stop:
+            self.sc.stop_confirmed(self.ident)
+        return self.should_stop
+
+    def make_experiment(self, subexprt_cls):
+        subexprt = subexprt_cls(cxn=self.cxn)
+        subexprt._connect()
+        subexprt._load_required_parameters()
+        return subexprt
+
+    def set_progress_limits(self, min_progress, max_progress):
+        self.min_progress = min_progress
+        self.max_progress = max_progress
+
+    # functions to reimplement in the subclass
+    def initialize(self, cxn, context, ident):
+        """Implemented by the subclass."""
+
+    def run(self, cxn, context, replacement_parameters={}):
+        """Implemented by the subclass."""
+
+    def finalize(self, cxn, context):
+        """Implemented by the subclass."""
+```
 ```python
 import numpy as np
 from time import localtime, strftime
@@ -65,6 +221,7 @@ from experiment import experiment
 class scan_experiment_1D_camera(experiment):
     """Used to repeat an experiment multiple times."""
 
+# script_cls = actual experiment, we also make the list for scan values here
     def __init__(self, script_cls, parameter, minim, maxim, steps, units):
         self.script_cls = script_cls
         self.parameter = parameter
@@ -73,19 +230,23 @@ class scan_experiment_1D_camera(experiment):
         self.scan_points = [WithUnit(pt, units) for pt in self.scan_points]
         scan_name = self.name_format(script_cls.name)
         super(scan_experiment_1D_camera, self).__init__(scan_name)
-        
+
+# functions for making a name for the experiment (we load the actual experiment's parameter_name )        
     def name_format(self, scan_name):
     #Revised by Fred
         return 'Scanning {0} in {1}'.format(
             self.script_cls.parameter_name, scan_name)
 
-
+# inherent from the initialize function of the experiment class, we run the initialize function of the actual experiment and also connect to datavault for data pipline
     def initialize(self, cxn, context, ident):
         self.script = self.make_experiment(self.script_cls)
         self.script.initialize(cxn, context, ident)
         self.navigate_data_vault(cxn, self.parameter, context)
         self.script.dirc = self.dirc
 
+# We run the actual experiment with an input of a element in the scan value, we then build the data pipeline to datavault here
+# For scan with camera, we have to implement the pipeline as the image data comes back as an array
+ 
     def run(self, cxn, context):
         for i, scan_value in enumerate(self.scan_points):
             if self.pause_or_stop():
@@ -154,4 +315,5 @@ class scan_experiment_1D_camera(experiment):
             np.savetxt("../servers/data_vault/__data__/"+self.dirc+"raw_data.csv", self.raw_data, delimiter=",", fmt="%s")
         self.script.finalize(cxn, context)
 ```
+
 # Future TO-DOs:
