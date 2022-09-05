@@ -211,6 +211,7 @@ class experiment(experiment_info):
     def finalize(self, cxn, context):
         """Implemented by the subclass."""
 ```
+Here is the code for [scan experiment 1d with camera class](https://github.com/syue99/Lab_control/blob/Development/servers/script_scanner/scan_experiment_1D_camera.py)
 ```python
 import numpy as np
 from time import localtime, strftime
