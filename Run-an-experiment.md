@@ -626,16 +626,22 @@ class scan(experiment):
         print('finalize')
 
   
-
+# Here we start to really run this experiment 
 if __name__ == '__main__':
+#connect to cxn
     cxn = labrad.connect()
+#connect to script scanner
     scanner = cxn.scriptscanner
     ###: you set the scan freqeuncy and data points needed here
+# we call the scan_experiment_1D_camera class with all the experiment parameters and the entire scan class (which is the actual experiment's class above)
     if scan_var=='freq':
         exprt = scan_experiment_1D_camera(scan, parameter, Scan_freq_start['MHz'], Scan_freq_end['MHz'], Scan_points, 'MHz')
     elif scan_var=='time':
         exprt = scan_experiment_1D_camera(scan, parameter, scan_time_start['ms'], scan_time_end['ms'], Scan_points, 'ms')
+# Now as we have made the class of scan_experiment_1D_camera with our actual experiment class (scan class, forgive the bad naming here)
+# We use the register_external_launch function to let the script scanner to add 1 script to the queue (nothing in the queue though)
     ident = scanner.register_external_launch(exprt.name)
+# We now execute the experiment (this function is in the experiment class), and we use script scanner to log the error if there are any
     exprt.execute(ident)
 
 ```
