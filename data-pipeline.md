@@ -1,0 +1,27 @@
+In this page we talk about what does the experimental data looks like (especially with camera) and how data flows in a real [experiment](Run-an-experiment).
+
+## Data Format for an experiment
+[As in a quantum experiment, single shot is limited by the quantum projection noise, we have to repeat doing the same experiment to get a statistical distribution to get the actual quantum states](Run-an-experiment#quantum-projection-noise-repeat). On the top of this statistical distribution, we often also need to repeat the experiment with different values of the independent variable (especially when scanning some parameter spaces). As the graph below shows, the data we have usually follow such a 2D structures. An experiment scanning M points will have M lists, for every list contains N repetition samples (can be different data like PMT/camera value, the graph below shows the 2 qubits' configuration as an example). 
+![data format](https://user-images.githubusercontent.com/35937780/188531915-34ea4ce4-5ea4-4eee-a792-78888dd89ea0.png)
+
+In an experiment, we care about 1. displaying the data (on the grapher), 2. saving the raw data. As a result, we handle our data to meet the two points above. 
+
+### RAW Data
+For the raw data, we just try to wrap up the 2D structure above. In fact, we keep a (2+L)-dim array (for L is the original data dim of every sample) and then save them into a .npy file at the directory of the experiment's data folder (under the datavault folder). For example, if we handle with the qubit configuration as a sample as the graph above shows, we will have a 2d array like `[[00,10,10,10,10,..,11,10],[11,11,11,11...,11],..[00,10,10,...,11,10]]`. If we use a single(two) channel PMT, the qubit configuration will be replaced by an integer (or list of two integers) of PMT readings. If we use camera, we will have a 4d array like `[[image1ofpoint1,image2ofpoint1,....,imageNofpoint1],[image1ofpoint2,...,imageNofpoint2],..,[image1ofpointM,...,imageNofpointM]]`. Note as the raw data can be very big and we do not want to view them on grapher in real time, it does not go through the datavault. We save under the datavault's folder just for the sake of keeping all data of an experiment in the same folder.
+### Display Data
+As the display data will go through the datavault, we usually need to do some pre-processing as the raw data is huge. Usually this is in the process of the data pipeline that we will discuss later. Depending on the different purposes of the experiment, we have three different types of display data
+#### Linegraph
+Many of the time we just need a linegraph with an x and y axis. The x axis is the independent variable we are scanning, and the y axis is the data representing some features of this point. In this case, we usually need to pre-process the data in a scanning point into a single value integer. For example, we can just do an average (e.g. compute probability of a bright state), or we can calculate some correlation (e.g. parity between two ions). We will send a list of two points of `[scannvalue, result]` to the datavault of a dataset, and then the grapher can display the data, just as an example showed below.  
+#### Histogram
+Another type of data is the histogram. A single average we talked above can be deceiving. For example, if we are using the PMT to detect the state of the ions, how do we know that after averaging, a value that is half of the bright state count is refer to 1: 50% of the bright state rather than 2: the ions are always in bright states and it is just the detection light becomes dimmer? As a result, we need to look at the distribution in the form of the histogram. In situation 1 we will see two Posson distributions, one around the bright state count and the other around the dark state count. Whereas in situation 2 we will just see 1 Posson distribution around the 50% bright state counts. As a result, if we want to display histogram, we usually will fix the experiment at a single parameter. We will then send a (a list of) data point to the datavault and the datavault will keep updating it(them) on the histogram. 
+
+#### Images
+When we have camera in the experiment, we can use the camera data to detect a chain of ions' states. We also want this to be displayed in real time. So we display a two-dim pixel image for our purposes. We have an image of WxM, for W is the length of the image and M is the number of the points we scan. For every scanning point, we do an average of N images into one image and take another average over the vertical axis so that we end up with a Wx1 array. We then send this Wx1 array to the datavault and the grapher will update a row of Wx1 array for every point we scan, thus generating a WxM image that shows the ions' state change over our scanning process. 
+
+## Data Pipeline 
+In the [play ground page](Labrad-Playground#add-a-pulser-into-the-system-a-toy-experiment) we talk about a simple data pipeline with PMT of a toy experiment. In the [how to run an experiment](Run-an-experiment) we talk about the structures of an experiment execution, and you might remember we implement the data pipeline in the run functions in the middle layer classes (e.g scan_1D_camera). So continue from the background, now we will talk more in details of how we do the data pipelines. 
+
+The graph below shows an illustration of what we know so far. 
+![data Pipline explained](https://user-images.githubusercontent.com/35937780/188540417-5e7a56b1-ff14-433e-9def-ddadd3023ba9.png)
+
+
