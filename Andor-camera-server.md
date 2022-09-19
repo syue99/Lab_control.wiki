@@ -103,7 +103,8 @@ We reduce latency by avoiding image data to loop around data vault. But note tha
 <img width="543" alt="Screen Shot 2022-05-11 at 9 22 19 PM" src="https://user-images.githubusercontent.com/35937780/167973273-86b3aab6-b63a-4172-a420-3141c55967d3.png">
 
 Note that the Andor_video.py file is itself a python class that inherits from QTGUI and it is called and ran as `self.gui` when calling the Andor Server (a class that inherits from the labradserver class). However, this does not mean the code in the Andor_video class is not reusable. Basically, the Andor_video class can be migrated to work with other cameras as long as all the functions that use the `self.server` can be satisfied by the other camera's server (or delete some of the functions that we do not use in the GUI, e.g. set EM gain is not used by a CMOS), the class should run just fine. And also, running `python Andor_video.py` directly has some bugs which I do not understand and is not recommended as it is just a class and will not initiate the GUI window as many would have thought. 
-
+## Connection to real-simple-grapher
+The camera data is processed and tranferred to the RSG server, as dicussed in the data pipeline section. 
 ## Resources
 One can check User manual for the features Andor SDK provides with explanations and Documentation for all the functions in the SDK.
 [Andor_Users_Guide.pdf](https://github.com/syue99/Lab_control/files/8674262/Andor_Users_Guide.pdf)
